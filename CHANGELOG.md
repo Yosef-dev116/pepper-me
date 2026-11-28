@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.1 - 2026-11-28
+
+- Grok Build CLI support (#32). New manifest `.grok-plugin/plugin.json`, installed with `grok plugin install ron-myers/pepper-me --trust`. It points at `./skills/`.
+- Both skills ship `references/grok-tools.md`. It maps question asking (`ask_user_question`), the agent file (`AGENTS.md`), other-session lookup (Claude Code only) and subagents (`spawn_subagent`).
+- The Grok manifest is listed in `.version-bump.json`.
+
 ## 0.6.0 - 2026-11-28
 
 - New setting `default_rigor` (`gentle`, `firm`, `relentless`, default `firm`) in both skills. It sets how hard the interview presses on each answer. `firm` is the old behavior.
