@@ -1,0 +1,11 @@
+{
+  "name": "pepper-me",
+  "version": "0.6.4",
+  "description": "Run a kickoff meeting with your agent before it starts work. It asks the questions a sharp colleague would, checks for conflicts, and writes a brief you approve.",
+  "private": true,
+  "license": "MIT",
+  "keywords": ["pi-package"],
+  "pi": {
+    "skills": ["./skills"]
+  }
+}

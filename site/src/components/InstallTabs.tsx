@@ -16,6 +16,7 @@ const TABS = [
   { id: 'grok', label: 'Grok Build CLI', note: 'Tool notes: skills/*/references/grok-tools.md.' },
   { id: 'kimi', label: 'Kimi Code', note: 'Tool notes: skills/*/references/kimi-tools.md.' },
   { id: 'opencode', label: 'OpenCode', note: 'Tool notes: skills/*/references/opencode-tools.md.' },
+  { id: 'pi', label: 'Pi', note: 'Tool notes: skills/*/references/pi-tools.md.' },
   { id: 'skills', label: 'skills.sh', note: 'Uses the skills.sh CLI.' },
   { id: 'manual', label: 'Manual', note: 'Copy any folder from skills/ into ~/.claude/skills/ for Claude Code, or ~/.agents/skills/ for Codex.' },
 ] as const

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.4 - 2026-11-28
+
+- Pi support (#35). New root `package.json` with a `pi.skills` entry pointing at `./skills`, installed with `pi install git:github.com/ron-myers/pepper-me`.
+- Both skills ship `references/pi-tools.md`. It maps question asking (plain-text fallback), the agent file (`AGENTS.md`), other-session lookup (Claude Code only) and subagents (none built in).
+- `package.json` is listed in `.version-bump.json`.
+
+## 0.5.7 - 2026-11-28
+
 ## 0.6.3 - 2026-11-28
 
 - OpenCode support (#34). OpenCode has no plugin manifest for skills, so there is no new manifest. Clone the repo and add its `skills/` folder to the `skills` array in `opencode.json`.
