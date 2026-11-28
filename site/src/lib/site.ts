@@ -33,6 +33,7 @@ droid plugin install pepper-me@pepper-me`,
   opencode: `git clone ${REPO_URL}.git
 # then add to opencode.json: "skills": ["/path/to/pepper-me/skills"]`,
   pi: `pi install git:github.com/ron-myers/pepper-me`,
+  qwen: `qwen extensions install ron-myers/pepper-me`,
   manual: `# copy any folder from skills/ into ~/.claude/skills/
 git clone ${REPO_URL}.git
 cp -r pepper-me/skills/pepper-me ~/.claude/skills/`,

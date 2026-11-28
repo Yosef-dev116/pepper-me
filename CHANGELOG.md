@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.5 - 2026-11-28
+
+- Qwen Code support (#36). New manifest `qwen-extension.json`, installed with `qwen extensions install ron-myers/pepper-me`. Skills are auto-discovered from `skills/`.
+- Both skills ship `references/qwen-tools.md`. It maps question asking (`ask_user_question`), the agent file (`QWEN.md`, or `AGENTS.md` through `context.fileName`), other-session lookup (Claude Code only) and subagents (`agent`).
+- The Qwen manifest is listed in `.version-bump.json`.
+
+## 0.5.8 - 2026-11-28
+
 ## 0.6.4 - 2026-11-28
 
 - Pi support (#35). New root `package.json` with a `pi.skills` entry pointing at `./skills`, installed with `pi install git:github.com/ron-myers/pepper-me`.
