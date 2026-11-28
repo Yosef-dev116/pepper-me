@@ -8,6 +8,7 @@
     { "path": ".factory-plugin/marketplace.json", "field": "plugins.0.version" },
     { "path": ".antigravity-plugin/plugin.json", "field": "version" },
     { "path": ".devin-plugin/plugin.json", "field": "version" },
+    { "path": ".grok-plugin/plugin.json", "field": "version" },
     { "path": "gemini-extension.json", "field": "version" }
   ]
 }

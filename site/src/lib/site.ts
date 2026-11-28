@@ -28,6 +28,7 @@ copilot plugin install pepper-me@pepper-me`,
   devin: `devin plugins install ron-myers/pepper-me`,
   droid: `droid plugin marketplace add ron-myers/pepper-me
 droid plugin install pepper-me@pepper-me`,
+  grok: `grok plugin install ron-myers/pepper-me --trust`,
   manual: `# copy any folder from skills/ into ~/.claude/skills/
 git clone ${REPO_URL}.git
 cp -r pepper-me/skills/pepper-me ~/.claude/skills/`,
