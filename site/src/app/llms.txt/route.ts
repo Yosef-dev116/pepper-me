@@ -7,7 +7,7 @@ export function GET() {
 
 > Skills that give your agent the context it needs to do its best work. Agents get the one-line task; Pepper Me gives them the kickoff meeting. Current version: ${getVersion()}.
 
-Pepper Me is a set of agent skills. It works in Claude Code, Gemini CLI, GitHub Copilot CLI, Codex, Cursor, Antigravity, Devin CLI, Factory Droid and Grok Build CLI. Each skill is a short, structured conversation that makes sure your agent has what it needs before it starts.
+Pepper Me is a set of agent skills. It works in Claude Code, Gemini CLI, GitHub Copilot CLI, Codex, Cursor, Antigravity, Devin CLI, Factory Droid, Grok Build CLI and Kimi Code. Each skill is a short, structured conversation that makes sure your agent has what it needs before it starts.
 
 ## Skills
 
@@ -59,6 +59,12 @@ Grok Build CLI:
 
 \`\`\`
 grok plugin install ron-myers/pepper-me --trust
+\`\`\`
+
+Kimi Code:
+
+\`\`\`
+/plugins install https://github.com/ron-myers/pepper-me
 \`\`\`
 
 Codex and Cursor (skills.sh):

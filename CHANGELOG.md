@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.2 - 2026-11-28
+
+- Kimi Code support (#33). New manifest `.kimi-plugin/plugin.json`, installed in a session with `/plugins install https://github.com/ron-myers/pepper-me`. It points at `./skills/`.
+- Both skills ship `references/kimi-tools.md`. It maps question asking (`AskUserQuestion`), the agent file (`AGENTS.md`), other-session lookup (Claude Code only) and subagents (`Agent`).
+- The Kimi manifest is listed in `.version-bump.json`.
+
+## 0.5.5 - 2026-11-28
+
 ## 0.6.1 - 2026-11-28
 
 - Grok Build CLI support (#32). New manifest `.grok-plugin/plugin.json`, installed with `grok plugin install ron-myers/pepper-me --trust`. It points at `./skills/`.
