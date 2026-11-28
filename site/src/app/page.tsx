@@ -134,7 +134,7 @@ export default function Home() {
         <h2 id="h-install">Install</h2>
         <InstallTabs commands={INSTALL} />
         <p className="lede">
-          Then type <code>pepper me</code>. Works in Claude Code, Gemini CLI, GitHub Copilot CLI, Codex, Cursor, Antigravity, Devin CLI, Factory Droid, Grok Build CLI, Kimi Code, OpenCode, Pi, Qwen Code and Hermes Agent. <Link href="/skills/pepper-me">Usage and options</Link>.
+          Then type <code>pepper me</code>. Works in Claude Code, Gemini CLI, GitHub Copilot CLI, Codex, Cursor, Antigravity, Devin CLI, Factory Droid, Grok Build CLI, Kimi Code, OpenCode, Pi, Qwen Code, Hermes Agent and Muse Code. <Link href="/skills/pepper-me">Usage and options</Link>.
         </p>
       </section>
 

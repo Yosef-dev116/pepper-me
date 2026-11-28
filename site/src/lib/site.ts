@@ -35,6 +35,10 @@ droid plugin install pepper-me@pepper-me`,
   pi: `pi install git:github.com/ron-myers/pepper-me`,
   qwen: `qwen extensions install ron-myers/pepper-me`,
   hermes: `hermes plugins install ron-myers/pepper-me --enable`,
+  muse: `git clone ${REPO_URL}.git
+cd pepper-me
+muse plugins install ./
+muse plugins approve pepper-me`,
   manual: `# copy any folder from skills/ into ~/.claude/skills/
 git clone ${REPO_URL}.git
 cp -r pepper-me/skills/pepper-me ~/.claude/skills/`,

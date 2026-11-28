@@ -19,6 +19,7 @@ const TABS = [
   { id: 'pi', label: 'Pi', note: 'Tool notes: skills/*/references/pi-tools.md.' },
   { id: 'qwen', label: 'Qwen Code', note: 'Tool notes: skills/*/references/qwen-tools.md.' },
   { id: 'hermes', label: 'Hermes Agent', note: 'Tool notes: skills/*/references/hermes-tools.md.' },
+  { id: 'muse', label: 'Muse Code', note: 'Tool notes: skills/*/references/muse-tools.md.' },
   { id: 'skills', label: 'skills.sh', note: 'Uses the skills.sh CLI.' },
   { id: 'manual', label: 'Manual', note: 'Copy any folder from skills/ into ~/.claude/skills/ for Claude Code, or ~/.agents/skills/ for Codex.' },
 ] as const

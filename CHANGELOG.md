@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1 - 2026-11-28
+
+- Muse Code support (#38). New manifest `.muse-plugin/plugin.json` and `.muse-plugin/marketplace.json`, installed with `muse plugins install ./` then `muse plugins approve pepper-me`. The Muse manifest layout is not in the official Muse Code docs. It follows obra/superpowers, and the install commands are named in the Muse Code changelog.
+- All three skills ship `references/muse-tools.md`. It maps question asking (`request_user_input`), the agent file (`AGENTS.md` first, then `CLAUDE.md`), other-session lookup (Claude Code only) and subagents (tool name not documented).
+- The Muse manifests are listed in `.version-bump.json`.
+
 ## 0.7.0 - 2026-11-28
 
 - New skill `pepper-me-feedback` (#53). Type `pepper me feedback` to send feedback on Pepper Me from inside your agent. It picks one of three routes: change your settings (project `.pepper/config.json` or `~/.pepper-me/config.json`), open a GitHub issue on `ron-myers/pepper-me`, or send an email to ron@fritterfactory.com.
