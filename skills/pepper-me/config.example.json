@@ -24,7 +24,7 @@
   "conflict_check": {
     "enabled": true,
     "sources": ["this_session", "other_sessions", "memory", "repo"],
-    "repo_files": ["README.md", "CLAUDE.md", "AGENTS.md", "docs/", ".pepper/brief.md"],
+    "repo_files": ["README.md", "CLAUDE.md", "AGENTS.md", "docs/", ".pepper-me/brief.md"],
     "ask_on": "hard",
     "log_soft": true
   },
@@ -32,7 +32,7 @@
   "brief": {
     "size": "auto",
     "save": true,
-    "path": ".pepper/brief.md",
+    "path": ".pepper-me/brief.md",
     "template": null,
     "versioning": true,
     "auto_start": false

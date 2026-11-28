@@ -107,5 +107,5 @@ export const TRANSCRIPT: Beat[] = [
     lines: ['Conflict. Earlier you said "no discount messaging".', 'README.md says "20% off annual".'],
     chips: [{ label: 'Skip discounts' }, { label: 'README is out of date' }],
   },
-  { from: 'agent', lines: ['Brief saved to .pepper/brief.md. Approve to start?'] },
+  { from: 'agent', lines: ['Brief saved to .pepper-me/brief.md. Approve to start?'] },
 ]

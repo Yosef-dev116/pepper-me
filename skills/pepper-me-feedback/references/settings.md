@@ -17,7 +17,7 @@ The keys the settings route may change. Every other key is out of scope for this
 | `ask_what_i_missed` | `off`, `end`, `every_round` | `end` |
 | `show_progress` | `true`, `false` | `true` |
 
-Config files: `.pepper/config.json` (this project) and `~/.pepper-me/config.json` (every project). The project file wins. A file holds only the keys the user set.
+Config files: `.pepper-me/config.json` (this project) and `~/.pepper-me/config.json` (every project). The project file wins. A file holds only the keys the user set.
 
 ## Plain-text questions
 
