@@ -50,7 +50,7 @@ The skills are the same on every agent. Most agents have their own manifest at t
 | Pi | `pi install git:github.com/ron-myers/pepper-me` | [`pi-tools.md`](skills/pepper-me/references/pi-tools.md). Manifest: `package.json` (`pi.skills`). |
 | Qwen Code | `qwen extensions install ron-myers/pepper-me` | [`qwen-tools.md`](skills/pepper-me/references/qwen-tools.md). Manifest: `qwen-extension.json`. |
 | Hermes Agent | `hermes plugins install ron-myers/pepper-me --enable` | [`hermes-tools.md`](skills/pepper-me/references/hermes-tools.md). Manifest: `plugin.json` (Agent Plugins v1). |
-| Muse Code | `git clone https://github.com/ron-myers/pepper-me.git`, then in the clone `muse plugins install ./` and `muse plugins approve pepper-me` | [`muse-tools.md`](skills/pepper-me/references/muse-tools.md). Manifest: `.muse-plugin/plugin.json` (layout not in the Muse docs, follows obra/superpowers). |
+| Muse Code | `git clone https://github.com/ron-myers/pepper-me.git`, then in the clone `muse plugins install ./` and `muse plugins approve pepper-me` | [`muse-tools.md`](skills/pepper-me/references/muse-tools.md). Manifest: `.muse-plugin/plugin.json`. |
 
 Other-session lookup reads Claude Code transcripts, so it only works in Claude Code. On other agents set `other_sessions.enabled` to `false`. That also keeps the `deep` and `audit` presets from trying the lookup. More agents are tracked in the issues.
 
