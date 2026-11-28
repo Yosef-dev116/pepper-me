@@ -2,7 +2,7 @@
 
 ## 0.8.0 - 2026-11-28
 
-- `pepper me init` now offers to write `.pepper/config.json` (#56). New step 11 saves only the settings the run settled (heat, rigor, tone, preset, changed `init` values), never the full example file. It shows the file or diff first and writes only after you approve. An existing config keeps all its keys.
+- `pepper me init` now asks how to configure pepper me (#56). Step 11 offers three paths: a default setup (writes nothing), a template (`quick`, `standard`, `deep` or `audit`), or a short wizard for heat, rigor, tone and other-session lookup. It saves only the settings the run settled, never the full example file, and shows the file or diff first. It writes only after you approve. An existing config keeps all its keys.
 
 ## 0.7.1 - 2026-11-28
 
