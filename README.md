@@ -354,6 +354,8 @@ The `init` block in the same config files as `pepper me`. See `skills/pepper-me-
 
 `link_agent_files` is `ask`, `auto` or `never`.
 
+At the end of a run, init asks how to configure pepper me. Pick the default setup (nothing is written), pick a template (`quick`, `standard`, `deep` or `audit`), or walk through a short wizard for heat, rigor, tone and other-session lookup. Init writes `.pepper/config.json` with only the settings you chose. You see the file first and nothing is written until you approve. An existing file keeps all its keys.
+
 ---
 
 ## pepper-me-feedback

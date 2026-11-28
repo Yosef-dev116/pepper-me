@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0 - 2026-11-28
+
+- `pepper me init` now asks how to configure pepper me (#56). Step 11 offers three paths: a default setup (writes nothing), a template (`quick`, `standard`, `deep` or `audit`), or a short wizard for heat, rigor, tone and other-session lookup. It saves only the settings the run settled, never the full example file, and shows the file or diff first. It writes only after you approve. An existing config keeps all its keys.
+
 ## 0.7.1 - 2026-11-28
 
 - Muse Code support (#38). New manifest `.muse-plugin/plugin.json` and `.muse-plugin/marketplace.json`, installed with `muse plugins install ./` then `muse plugins approve pepper-me`. The Muse manifest layout is not in the official Muse Code docs. It follows obra/superpowers, and the install commands are named in the Muse Code changelog.
