@@ -123,7 +123,7 @@ export default function Home() {
       <section className="page" aria-labelledby="h-brief">
         <h2 id="h-brief">The brief you approve</h2>
         <p className="lede">
-          Saved to <code>.pepper/brief.md</code>. YAML frontmatter, versioned, with empty sections dropped. Work begins only
+          Saved to <code>.pepper-me/brief.md</code>. YAML frontmatter, versioned, with empty sections dropped. Work begins only
           after you say yes.
         </p>
         <BriefSwitch />
@@ -163,7 +163,7 @@ export default function Home() {
             as="li"
             tab="Per person"
             title="Set your defaults"
-            summary="Pick your default heat, rigor, tone and brief size, or a preset, in ~/.pepper-me/config.json. A .pepper/config.json in a project overrides it for that project."
+            summary="Pick your default heat, rigor, tone and brief size, or a preset, in ~/.pepper-me/config.json. A .pepper-me/config.json in a project overrides it for that project."
             extra={
               <p className="meta">
                 <code>~/.pepper-me/config.json</code>

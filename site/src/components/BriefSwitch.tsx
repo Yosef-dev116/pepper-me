@@ -69,7 +69,7 @@ export function BriefSwitch() {
         </article>
         <div className="code">
           <div className="codebar">
-            <span>.pepper/brief.md</span>
+            <span>.pepper-me/brief.md</span>
             <CopyButton text={md} event={EVENTS.copyBrief(size)} />
           </div>
           <pre tabIndex={0}>

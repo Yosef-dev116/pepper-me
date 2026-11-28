@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 - 2026-11-28
+
+- Breaking: the project folder is now `.pepper-me/`, not `.pepper/` (#61). The brief defaults to `.pepper-me/brief.md` and the project config is `.pepper-me/config.json`. Pepper Me no longer reads `.pepper/config.json`, so move your settings: `mv .pepper .pepper-me`.
+- `pepper me init` offers to do that move when it finds `.pepper/` and no `.pepper-me/`. It asks first and never moves without a yes.
+- Updated in the three skills, `config.example.json`, both `references/shared.md` copies, `references/settings.md`, the README and the site. `~/.pepper-me/config.json` is unchanged.
+
 ## 0.8.0 - 2026-11-28
 
 - `pepper me init` now asks how to configure pepper me (#56). Step 11 offers three paths: a default setup (writes nothing), a template (`quick`, `standard`, `deep` or `audit`), or a short wizard for heat, rigor, tone and other-session lookup. It saves only the settings the run settled, never the full example file, and shows the file or diff first. It writes only after you approve. An existing config keeps all its keys.

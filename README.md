@@ -95,7 +95,7 @@ Agent:   Conflict. Earlier you said "no discount messaging".
          README.md says "20% off annual".
          [ Skip discounts ]  [ README is out of date ]
 
-Agent:   Brief saved to .pepper/brief.md. Approve to start?
+Agent:   Brief saved to .pepper-me/brief.md. Approve to start?
 ```
 
 ### Why it works
@@ -183,7 +183,7 @@ A preset named in a config file sits below your config keys. A preset typed as a
 
 ### The brief
 
-Saved to `.pepper/brief.md`. YAML frontmatter, versioned, with empty sections dropped.
+Saved to `.pepper-me/brief.md`. YAML frontmatter, versioned, with empty sections dropped.
 
 | Size | Contains |
 |---|---|
@@ -221,7 +221,7 @@ status: approved
 
 ### Configuration
 
-Copy `skills/pepper-me/config.example.json` to `~/.pepper-me/config.json` and edit. A `.pepper/config.json` in a project overrides your global settings for that project.
+Copy `skills/pepper-me/config.example.json` to `~/.pepper-me/config.json` and edit. A `.pepper-me/config.json` in a project overrides your global settings for that project. Upgrading from 0.8 or earlier: the project folder was `.pepper/`. Run `mv .pepper .pepper-me` (or `pepper me init`, which offers the move). The old folder is no longer read.
 
 ```json
 {
@@ -248,14 +248,14 @@ Copy `skills/pepper-me/config.example.json` to `~/.pepper-me/config.json` and ed
   "conflict_check": {
     "enabled": true,
     "sources": ["this_session", "other_sessions", "memory", "repo"],
-    "repo_files": ["README.md", "CLAUDE.md", "AGENTS.md", "docs/", ".pepper/brief.md"],
+    "repo_files": ["README.md", "CLAUDE.md", "AGENTS.md", "docs/", ".pepper-me/brief.md"],
     "ask_on": "hard",
     "log_soft": true
   },
   "brief": {
     "size": "auto",
     "save": true,
-    "path": ".pepper/brief.md",
+    "path": ".pepper-me/brief.md",
     "template": null,
     "versioning": true,
     "auto_start": false
@@ -354,7 +354,7 @@ The `init` block in the same config files as `pepper me`. See `skills/pepper-me-
 
 `link_agent_files` is `ask`, `auto` or `never`.
 
-At the end of a run, init asks how to configure pepper me. Pick the default setup (nothing is written), pick a template (`quick`, `standard`, `deep` or `audit`), or walk through a short wizard for heat, rigor, tone and other-session lookup. Init writes `.pepper/config.json` with only the settings you chose. You see the file first and nothing is written until you approve. An existing file keeps all its keys.
+At the end of a run, init asks how to configure pepper me. Pick the default setup (nothing is written), pick a template (`quick`, `standard`, `deep` or `audit`), or walk through a short wizard for heat, rigor, tone and other-session lookup. Init writes `.pepper-me/config.json` with only the settings you chose. You see the file first and nothing is written until you approve. An existing file keeps all its keys.
 
 ---
 
@@ -364,7 +364,7 @@ At the end of a run, init asks how to configure pepper me. Pick the default setu
 
 ### Routes
 
-1. **Change settings.** "Stop asking so many questions" lowers `questions_per_round` or `default_heat`. Feedback about one project goes in `.pepper/config.json`. General feedback goes in `~/.pepper-me/config.json`. You see the diff first.
+1. **Change settings.** "Stop asking so many questions" lowers `questions_per_round` or `default_heat`. Feedback about one project goes in `.pepper-me/config.json`. General feedback goes in `~/.pepper-me/config.json`. You see the diff first.
 2. **Open a GitHub issue** on `ron-myers/pepper-me`, for bugs, ideas and requests. If `gh` is missing or not signed in, it opens a prefilled issue link.
 3. **Send an email** to ron@fritterfactory.com with the subject `Pepper Me Feedback`. It uses a mail tool if your agent has one. Otherwise it opens a prefilled `mailto:` link, and nothing is sent until you send it.
 

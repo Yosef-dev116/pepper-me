@@ -94,7 +94,7 @@ A preset named in a config file sits below your config keys. A preset typed as a
 
 ## Output: the brief
 
-Saved to `.pepper/brief.md`. YAML frontmatter, versioned, with empty sections dropped.
+Saved to `.pepper-me/brief.md`. YAML frontmatter, versioned, with empty sections dropped.
 
 | Size | Contains |
 |---|---|
@@ -132,7 +132,7 @@ status: approved
 
 ## Configuration
 
-Copy `skills/pepper-me/config.example.json` to `~/.pepper-me/config.json` and edit. A `.pepper/config.json` in a project overrides your global settings for that project.
+Copy `skills/pepper-me/config.example.json` to `~/.pepper-me/config.json` and edit. A `.pepper-me/config.json` in a project overrides your global settings for that project.
 
 ```json
 {
@@ -159,14 +159,14 @@ Copy `skills/pepper-me/config.example.json` to `~/.pepper-me/config.json` and ed
   "conflict_check": {
     "enabled": true,
     "sources": ["this_session", "other_sessions", "memory", "repo"],
-    "repo_files": ["README.md", "CLAUDE.md", "AGENTS.md", "docs/", ".pepper/brief.md"],
+    "repo_files": ["README.md", "CLAUDE.md", "AGENTS.md", "docs/", ".pepper-me/brief.md"],
     "ask_on": "hard",
     "log_soft": true
   },
   "brief": {
     "size": "auto",
     "save": true,
-    "path": ".pepper/brief.md",
+    "path": ".pepper-me/brief.md",
     "template": null,
     "versioning": true,
     "auto_start": false
