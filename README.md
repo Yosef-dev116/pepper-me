@@ -45,6 +45,7 @@ The skills are the same on every agent. Most agents have their own manifest at t
 | Factory Droid | `droid plugin marketplace add ron-myers/pepper-me`, then `droid plugin install pepper-me@pepper-me` | [`droid-tools.md`](skills/pepper-me/references/droid-tools.md). Manifests: `.factory-plugin/plugin.json`, `.factory-plugin/marketplace.json`. |
 | Grok Build CLI | `grok plugin install ron-myers/pepper-me --trust` | [`grok-tools.md`](skills/pepper-me/references/grok-tools.md). Manifest: `.grok-plugin/plugin.json`. |
 | Kimi Code | `/plugins install https://github.com/ron-myers/pepper-me` (in a session) | [`kimi-tools.md`](skills/pepper-me/references/kimi-tools.md). Manifest: `.kimi-plugin/plugin.json`. |
+| OpenCode | `git clone https://github.com/ron-myers/pepper-me.git`, then add `"skills": ["/path/to/pepper-me/skills"]` to `opencode.json` (use the absolute path of your clone) | [`opencode-tools.md`](skills/pepper-me/references/opencode-tools.md). No manifest: OpenCode reads skills from its `skills` config. |
 
 Other-session lookup reads Claude Code transcripts, so it only works in Claude Code. On other agents set `other_sessions.enabled` to `false`. That also keeps the `deep` and `audit` presets from trying the lookup. More agents are tracked in the issues.
 
