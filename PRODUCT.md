@@ -26,7 +26,7 @@ Source of truth for all copy: `README.md`, `skills/*/SKILL.md`, `CHANGELOG.md`, 
 
 ## Capabilities and Constraints
 - Every claim must trace to repo files. No invented features, stats, testimonials, logos or user counts.
-- Never edit a `SKILL.md`. Skill wording is the product.
+- Ask the owner before editing any `SKILL.md`, whatever the task (PROJECT.md decision #13). Skill wording is the product.
 - Heat levels `mild`, `medium`, `hot` exist as a product concept.
 - Rigor levels `gentle`, `firm`, `relentless` exist as a product concept. They set how hard the interview presses, separate from heat.
 - Supported agents: Claude Code, Gemini CLI, GitHub Copilot CLI, Codex, Cursor, Antigravity, Devin CLI, Factory Droid, Grok Build CLI, Kimi Code, OpenCode, Pi, Qwen Code, Hermes Agent, Muse Code. Name them only as the README does. Do not label any untested, beta or experimental. Add an install command only if the README gives one.
