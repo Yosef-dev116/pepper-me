@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "name": "pepper-me",
+  "displayName": "Pepper Me",
+  "version": "0.7.1",
+  "description": "Run a kickoff meeting with your agent before it starts work. It asks the questions a sharp colleague would, checks for conflicts, and writes a brief you approve.",
+  "compat": {
+    "source": "native",
+    "manifestDir": ".muse-plugin"
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "id": "pepper-me",
+        "path": "skills/pepper-me/SKILL.md"
+      },
+      {
+        "id": "pepper-me-feedback",
+        "path": "skills/pepper-me-feedback/SKILL.md"
+      },
+      {
+        "id": "pepper-me-init",
+        "path": "skills/pepper-me-init/SKILL.md"
+      }
+    ],
+    "commands": [],
+    "hooks": [],
+    "mcpServers": [],
+    "reminders": []
+  }
+}
