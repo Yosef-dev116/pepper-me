@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 - 2026-11-28
+
+- New skill `pepper-me-feedback` (#53). Type `pepper me feedback` to send feedback on Pepper Me from inside your agent. It picks one of three routes: change your settings (project `.pepper/config.json` or `~/.pepper-me/config.json`), open a GitHub issue on `ron-myers/pepper-me`, or send an email to ron@fritterfactory.com.
+- Nothing is written or sent until you confirm on a card, and you can switch routes there. Issues and emails carry only the feedback text, the Pepper Me version and the agent name. The brief, `PROJECT.md` and code go out only if you opt in.
+- Without `gh`, it opens a prefilled issue URL. Without a mail tool, it opens a prefilled `mailto:` link.
+- The `pepper-me` description now says it is not for `pepper me feedback`.
+- The new skill ships tool notes for each non-Claude agent in `skills/pepper-me-feedback/references/`.
+
 ## 0.6.6 - 2026-11-28
 
 - Hermes Agent support (#37). New root `plugin.json` in the Agent Plugins v1 portable format, which Hermes loads without Python. Install with `hermes plugins install ron-myers/pepper-me --enable`. Hermes finds the skills in `skills/` itself, so the manifest has no `skills` field.

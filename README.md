@@ -12,6 +12,7 @@ Agents get the one-line ticket. They're capable, but they can only work with the
 |---|---|---|
 | [`pepper-me`](#pepper-me) | A kickoff meeting before any task. Your agent asks, you answer, you approve a brief. | Available |
 | [`pepper-me-init`](#pepper-me-init) | The same idea for a whole project. Interviews you once and writes `PROJECT.md`, the context file your agent reads every session. | Available |
+| [`pepper-me-feedback`](#pepper-me-feedback) | Send feedback on Pepper Me from inside your agent. It changes your settings, opens a GitHub issue, or drafts an email, and waits for your OK. | Available |
 
 ## Install
 
@@ -351,6 +352,31 @@ The `init` block in the same config files as `pepper me`. See `skills/pepper-me-
 ```
 
 `link_agent_files` is `ask`, `auto` or `never`.
+
+---
+
+## pepper-me-feedback
+
+> Type `pepper me feedback`, then say what you think. Your agent picks a route, shows you the draft, and acts only after you confirm.
+
+### Routes
+
+1. **Change settings.** "Stop asking so many questions" lowers `questions_per_round` or `default_heat`. Feedback about one project goes in `.pepper/config.json`. General feedback goes in `~/.pepper-me/config.json`. You see the diff first.
+2. **Open a GitHub issue** on `ron-myers/pepper-me`, for bugs, ideas and requests. If `gh` is missing or not signed in, it opens a prefilled issue link.
+3. **Send an email** to ron@fritterfactory.com with the subject `Pepper Me Feedback`. It uses a mail tool if your agent has one. Otherwise it opens a prefilled `mailto:` link, and nothing is sent until you send it.
+
+### Privacy
+
+- Nothing is written or sent until you confirm. You can switch routes on the confirm card.
+- Issues and emails carry only your feedback text, the Pepper Me version and the agent name. Your brief, `PROJECT.md` and code go out only if you opt in on the confirm card.
+
+### Usage
+
+```
+pepper me feedback
+pepper me feedback it asks too many questions
+pepper me feedback the brief ignored my PROJECT.md
+```
 
 ---
 

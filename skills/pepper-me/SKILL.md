@@ -1,6 +1,6 @@
 ---
 name: pepper-me
-description: Use when the user says "pepper me", asks to be interviewed before a task, or wants to clarify intent first. Not for "pepper me init" or "pepper init", which belong to the pepper-me-init skill.
+description: Use when the user says "pepper me", asks to be interviewed before a task, or wants to clarify intent first. Not for "pepper me init" or "pepper init", which belong to the pepper-me-init skill. Not for "pepper me feedback", which belongs to the pepper-me-feedback skill.
 ---
 
 # Pepper Me
