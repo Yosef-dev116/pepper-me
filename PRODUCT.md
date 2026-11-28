@@ -22,7 +22,7 @@ Pepper Me is a set of agent skills that give an agent context before it works. `
 Agents get the one-line ticket; Pepper Me gives them the kickoff meeting.
 
 ## Operating Context
-Source of truth for all copy: `README.md`, `skills/*/SKILL.md`, `CHANGELOG.md`, `.claude-plugin/plugin.json` (version 0.5.0). Install: Claude Code plugin, Gemini CLI, GitHub Copilot CLI, Codex, Cursor, Antigravity, Devin CLI, Factory Droid, Grok Build CLI, Kimi Code, OpenCode, Pi, Qwen Code, Hermes Agent, Muse Code, skills.sh, manual. The install tabs use the README commands exactly.
+Source of truth for all copy: `README.md`, `skills/*/SKILL.md`, `CHANGELOG.md`, `.claude-plugin/plugin.json`. Install: Claude Code plugin, Gemini CLI, GitHub Copilot CLI, Codex, Cursor, Antigravity, Devin CLI, Factory Droid, Grok Build CLI, Kimi Code, OpenCode, Pi, Qwen Code, Hermes Agent, Muse Code, skills.sh, manual. The install tabs use the README commands exactly.
 
 ## Capabilities and Constraints
 - Every claim must trace to repo files. No invented features, stats, testimonials, logos or user counts.
