@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0 - 2026-11-28
+
+- `pepper me init` now offers to write `.pepper/config.json` (#56). New step 11 saves only the settings the run settled (heat, rigor, tone, preset, changed `init` values), never the full example file. It shows the file or diff first and writes only after you approve. An existing config keeps all its keys.
+
 ## 0.7.0 - 2026-11-28
 
 - New skill `pepper-me-feedback` (#53). Type `pepper me feedback` to send feedback on Pepper Me from inside your agent. It picks one of three routes: change your settings (project `.pepper/config.json` or `~/.pepper-me/config.json`), open a GitHub issue on `ron-myers/pepper-me`, or send an email to ron@fritterfactory.com.

@@ -221,17 +221,27 @@ Read `PROJECT.md` before starting work. It holds this project's purpose, command
 
 If the markers already exist, replace only what is between them.
 
-## 11. Finish
+## 11. Write the project config
+
+After linking, offer to save this run's settings to `.pepper/config.json`, so later `pepper me` runs in this project use them.
+
+- Offer only keys the run settled: a heat, rigor, tone or preset the user passed or chose, and `init` values the interview changed (for example a non-default `init.path`, or `link_agent_files: never`). Skip keys that still hold their default. Never copy keys from `config.example.json` (see Presets in `references/shared.md`).
+- If there is nothing to offer, skip this step without a message.
+- If `.pepper/config.json` exists, keep every key already in it. Add or change only the offered keys, and show the diff.
+- Show the file (or diff), then ask with AskUserQuestion: "Write it (Recommended)", "Edit something", "Skip". Write only after "Write it". Create `.pepper/` if needed.
+- Write nothing else to the file. If the user already chose "Never ask again" in step 10, that key is already saved. Do not ask twice.
+
+## 12. Finish
 
 End with 3 lines at most:
 
-- the path written and its version
+- the path written and its version, and `.pepper/config.json` if written
 - the number of Open items, if any
 - one suggested next step: `pepper me` for the first task, or "fix the stale README line" if a conflict resolved as out of date
 
 Then stop. Do not begin work.
 
-## 12. Fallback
+## 13. Fallback
 
 - If AskUserQuestion isn't available, ask in plain text as described in Round mechanics in `references/shared.md`.
 - Subagent and session-lookup failures: follow Other sessions in `references/shared.md`.
