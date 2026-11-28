@@ -15,6 +15,24 @@
 - `research: deep` (also used by the `deep` and `audit` presets) reads other sessions for that run. A config file that explicitly sets `other_sessions.enabled` to `false`, or the `no-sessions` argument, turns that off.
 - `show_progress` is on by default, so each round now starts with a "Round 2 of up to 3." line. Set it to `false` to turn that off.
 
+## 0.5.4 - 2026-11-28
+
+- Factory Droid support (#31). New manifests `.factory-plugin/plugin.json` and `.factory-plugin/marketplace.json`, installed with `droid plugin marketplace add ron-myers/pepper-me` then `droid plugin install pepper-me@pepper-me`. Skills are auto-discovered from `skills/`.
+- Both skills ship `references/droid-tools.md`. It maps question asking (plain-text fallback), the agent file (`AGENTS.md`), other-session lookup (Claude Code only) and subagents (`Task`).
+- Both Droid manifests are listed in `.version-bump.json`.
+
+## 0.5.3 - 2026-11-28
+
+- Devin CLI support (#30). New manifest `.devin-plugin/plugin.json`, installed with `devin plugins install ron-myers/pepper-me`. Skills are auto-discovered from `skills/`.
+- Both skills ship `references/devin-tools.md`. It maps question asking (plain-text fallback), the agent file (`AGENTS.md`), other-session lookup (Claude Code only) and subagents (`run_subagent`).
+- `.devin-plugin/plugin.json` is listed in `.version-bump.json`.
+
+## 0.5.2 - 2026-11-28
+
+- Antigravity support (#29). New manifest `.antigravity-plugin/plugin.json`, installed with `agy plugin install https://github.com/ron-myers/pepper-me`. Skills are auto-discovered from `skills/`.
+- Both skills ship `references/antigravity-tools.md`. It maps question asking (plain-text fallback), the agent file, other-session lookup (Claude Code only) and subagents (`invoke_subagent`).
+- `.antigravity-plugin/plugin.json` is listed in `.version-bump.json`.
+
 ## 0.5.1 - 2026-11-28
 
 - A bare `pepper me` (no task text) now treats the recent chat as the task. The questions, clarifications and options the agent raised in its last messages become the first questions of round 1, minus any the user already answered. New section 1a in `pepper-me`'s `SKILL.md`.
