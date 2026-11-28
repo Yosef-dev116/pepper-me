@@ -30,6 +30,8 @@ copilot plugin install pepper-me@pepper-me`,
 droid plugin install pepper-me@pepper-me`,
   grok: `grok plugin install ron-myers/pepper-me --trust`,
   kimi: `/plugins install ${REPO_URL}`,
+  opencode: `git clone ${REPO_URL}.git
+# then add to opencode.json: "skills": ["/path/to/pepper-me/skills"]`,
   manual: `# copy any folder from skills/ into ~/.claude/skills/
 git clone ${REPO_URL}.git
 cp -r pepper-me/skills/pepper-me ~/.claude/skills/`,
