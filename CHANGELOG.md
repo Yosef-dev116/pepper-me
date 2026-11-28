@@ -4,6 +4,12 @@
 
 - `pepper me init` now offers to write `.pepper/config.json` (#56). New step 11 saves only the settings the run settled (heat, rigor, tone, preset, changed `init` values), never the full example file. It shows the file or diff first and writes only after you approve. An existing config keeps all its keys.
 
+## 0.7.1 - 2026-11-28
+
+- Muse Code support (#38). New manifest `.muse-plugin/plugin.json` and `.muse-plugin/marketplace.json`, installed with `muse plugins install ./` then `muse plugins approve pepper-me`. The Muse manifest layout is not in the official Muse Code docs. It follows obra/superpowers, and the install commands are named in the Muse Code changelog.
+- All three skills ship `references/muse-tools.md`. It maps question asking (`request_user_input`), the agent file (`AGENTS.md` first, then `CLAUDE.md`), other-session lookup (Claude Code only) and subagents (tool name not documented).
+- The Muse manifests are listed in `.version-bump.json`.
+
 ## 0.7.0 - 2026-11-28
 
 - New skill `pepper-me-feedback` (#53). Type `pepper me feedback` to send feedback on Pepper Me from inside your agent. It picks one of three routes: change your settings (project `.pepper/config.json` or `~/.pepper-me/config.json`), open a GitHub issue on `ron-myers/pepper-me`, or send an email to ron@fritterfactory.com.
@@ -23,8 +29,6 @@
 - Qwen Code support (#36). New manifest `qwen-extension.json`, installed with `qwen extensions install ron-myers/pepper-me`. Skills are auto-discovered from `skills/`.
 - Both skills ship `references/qwen-tools.md`. It maps question asking (`ask_user_question`), the agent file (`QWEN.md`, or `AGENTS.md` through `context.fileName`), other-session lookup (Claude Code only) and subagents (`agent`).
 - The Qwen manifest is listed in `.version-bump.json`.
-
-## 0.5.8 - 2026-11-28
 
 ## 0.6.4 - 2026-11-28
 
