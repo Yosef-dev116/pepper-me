@@ -225,7 +225,7 @@ If the markers already exist, replace only what is between them.
 
 After linking, offer to save this run's settings to `.pepper/config.json`, so later `pepper me` runs in this project use them.
 
-- Offer only keys the run settled: a heat, rigor, tone or preset the user passed or chose, and `init` values the interview changed (for example a non-default `init.path`, or `link_agent_files: never`). Skip keys that still hold their default. Never copy keys from `config.example.json` (see Presets in `references/shared.md`).
+- Offer only keys the run settled: a heat, rigor, tone or preset the user passed or chose, and `init` values the interview changed (for example a non-default `init.path`, or `link_agent_files: never`). If you offer a `preset`, do not also offer keys that preset sets. Skip keys that still hold their default. Never copy keys from `config.example.json` (see Presets in `references/shared.md`).
 - If there is nothing to offer, skip this step without a message.
 - If `.pepper/config.json` exists, keep every key already in it. Add or change only the offered keys, and show the diff.
 - Show the file (or diff), then ask with AskUserQuestion: "Write it (Recommended)", "Edit something", "Skip". Write only after "Write it". Create `.pepper/` if needed.
