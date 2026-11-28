@@ -2,7 +2,7 @@
   "default_heat": "hot",
   "tone": "direct",
   "questions_per_round": 4,
-  "ask_what_i_missed": true,
+  "ask_what_i_missed": "every_round",
 
   "other_sessions": {
     "enabled": true,
