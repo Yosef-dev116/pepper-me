@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.6 - 2026-11-28
+
+- Hermes Agent support (#37). New root `plugin.json` in the Agent Plugins v1 portable format, which Hermes loads without Python. Install with `hermes plugins install ron-myers/pepper-me --enable`. Hermes finds the skills in `skills/` itself, so the manifest has no `skills` field.
+- Both skills ship `references/hermes-tools.md`. It maps question asking (`clarify`), the agent file (`.hermes.md`, `AGENTS.override.md`, then `AGENTS.md`), other-session lookup (Claude Code only) and subagents (`delegate_task`).
+- The root `plugin.json` is listed in `.version-bump.json`.
+
 ## 0.6.5 - 2026-11-28
 
 - Qwen Code support (#36). New manifest `qwen-extension.json`, installed with `qwen extensions install ron-myers/pepper-me`. Skills are auto-discovered from `skills/`.
