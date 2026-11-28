@@ -111,8 +111,11 @@ Manual: copy a folder from \`skills/\` into \`~/.claude/skills/\` (Claude Code) 
 
 Each agent has a tool-mapping note in \`skills/*/references/<agent>-tools.md\`. Other-session lookup reads Claude Code transcripts, so it works only in Claude Code.
 
+Desktop apps (Claude Desktop, ChatGPT desktop app, Cursor, Windsurf): [step-by-step install](${SITE_URL}/install/desktop).
+
 ## Links
 
+- [Install in desktop apps](${SITE_URL}/install/desktop)
 - [Changelog](${SITE_URL}/changelog)
 - [Source and README](${REPO_URL})
 - [Skill source: pepper-me](${REPO_URL}/blob/stable/skills/pepper-me/SKILL.md)
