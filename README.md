@@ -47,6 +47,7 @@ The skills are the same on every agent. Most agents have their own manifest at t
 | Kimi Code | `/plugins install https://github.com/ron-myers/pepper-me` (in a session) | [`kimi-tools.md`](skills/pepper-me/references/kimi-tools.md). Manifest: `.kimi-plugin/plugin.json`. |
 | OpenCode | `git clone https://github.com/ron-myers/pepper-me.git`, then add `"skills": ["/path/to/pepper-me/skills"]` to `opencode.json` (use the absolute path of your clone) | [`opencode-tools.md`](skills/pepper-me/references/opencode-tools.md). No manifest: OpenCode reads skills from its `skills` config. |
 | Pi | `pi install git:github.com/ron-myers/pepper-me` | [`pi-tools.md`](skills/pepper-me/references/pi-tools.md). Manifest: `package.json` (`pi.skills`). |
+| Qwen Code | `qwen extensions install ron-myers/pepper-me` | [`qwen-tools.md`](skills/pepper-me/references/qwen-tools.md). Manifest: `qwen-extension.json`. |
 
 Other-session lookup reads Claude Code transcripts, so it only works in Claude Code. On other agents set `other_sessions.enabled` to `false`. That also keeps the `deep` and `audit` presets from trying the lookup. More agents are tracked in the issues.
 

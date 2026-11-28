@@ -11,6 +11,7 @@
     { "path": ".grok-plugin/plugin.json", "field": "version" },
     { "path": ".kimi-plugin/plugin.json", "field": "version" },
     { "path": "package.json", "field": "version" },
+    { "path": "qwen-extension.json", "field": "version" },
     { "path": "gemini-extension.json", "field": "version" }
   ]
 }
