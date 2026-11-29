@@ -6,6 +6,7 @@ export const EVENTS = {
   githubLicense: 'github: license',
   githubContributing: 'github: contributing',
   outboundAuthor: 'outbound: author',
+  articleInstall: 'article: install',
   copyHeroInstall: 'copy: hero install',
   copyCodeBlock: 'copy: code block',
   copyInstall: (tab: string) => `copy: install ${tab}`,

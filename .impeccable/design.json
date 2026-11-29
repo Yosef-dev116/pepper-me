@@ -1,35 +1,333 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T00:00:00Z",
+  "generatedAt": "2026-11-29T03:12:10Z",
   "title": "Design System: Pepper Me",
   "extensions": {
     "colorMeta": {
-      "hot-red": { "role": "primary", "displayName": "Hot Red", "canonical": "#c93418", "tonalRamp": ["#3a0f07", "#5e1a0d", "#8a2511", "#c93418", "#dc5a3f", "#e8836c", "#f1ac9b", "#f9dcd4"] },
-      "paper": { "role": "neutral", "displayName": "White Stock", "canonical": "#fafaf7", "tonalRamp": ["#1a1a18", "#3d3c38", "#6a6860", "#999689", "#c4c2b8", "#e2e0d8", "#f1f0ea", "#fafaf7"] },
-      "ink": { "role": "neutral", "displayName": "Black Ink", "canonical": "#0b0b0b", "tonalRamp": ["#0b0b0b", "#1f1f1e", "#3a3935", "#55524b", "#7e7b72", "#a9a69c", "#cfcdc4", "#ece9e0"] },
-      "muted-ink": { "role": "neutral", "displayName": "Muted Ink", "canonical": "#55524b", "tonalRamp": ["#1e1d1a", "#2f2d29", "#403e39", "#55524b", "#77746b", "#99968b", "#bcb9ae", "#dedbd2"] },
-      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#cfcdc4", "tonalRamp": ["#55524b", "#77746b", "#99968b", "#b5b2a8", "#cfcdc4", "#dcdad2", "#e8e6df", "#f3f2ed"] },
-      "cell": { "role": "neutral", "displayName": "Cell Tint", "canonical": "#f1f0ea", "tonalRamp": ["#55524b", "#8a877e", "#b8b5aa", "#d6d4cb", "#e4e2da", "#f1f0ea", "#f7f6f1", "#fafaf7"] },
-      "night-paper": { "role": "neutral", "displayName": "Night Stock", "canonical": "#0b0b0c", "tonalRamp": ["#0b0b0c", "#131315", "#1c1c1f", "#2e2e31", "#4a4a4e", "#77777b", "#a9a69c", "#f2f0e8"] },
-      "night-hot-red": { "role": "primary", "displayName": "Night Hot Red", "canonical": "#ff6a45", "tonalRamp": ["#4a1608", "#7a2410", "#b33a1c", "#e55a35", "#ff6a45", "#ff8c6e", "#ffb09a", "#ffd8cc"] }
+      "hot-red": {
+        "role": "primary",
+        "displayName": "Hot Red",
+        "canonical": "#c93418",
+        "tonalRamp": [
+          "#3a0f07",
+          "#5e1a0d",
+          "#8a2511",
+          "#c93418",
+          "#dc5a3f",
+          "#e8836c",
+          "#f1ac9b",
+          "#f9dcd4"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "White Stock",
+        "canonical": "#fafaf7",
+        "tonalRamp": [
+          "#1a1a18",
+          "#3d3c38",
+          "#6a6860",
+          "#999689",
+          "#c4c2b8",
+          "#e2e0d8",
+          "#f1f0ea",
+          "#fafaf7"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Black Ink",
+        "canonical": "#0b0b0b",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#1f1f1e",
+          "#3a3935",
+          "#55524b",
+          "#7e7b72",
+          "#a9a69c",
+          "#cfcdc4",
+          "#ece9e0"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#55524b",
+        "tonalRamp": [
+          "#1e1d1a",
+          "#2f2d29",
+          "#403e39",
+          "#55524b",
+          "#77746b",
+          "#99968b",
+          "#bcb9ae",
+          "#dedbd2"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#cfcdc4",
+        "tonalRamp": [
+          "#55524b",
+          "#77746b",
+          "#99968b",
+          "#b5b2a8",
+          "#cfcdc4",
+          "#dcdad2",
+          "#e8e6df",
+          "#f3f2ed"
+        ]
+      },
+      "cell": {
+        "role": "neutral",
+        "displayName": "Cell Tint",
+        "canonical": "#f1f0ea",
+        "tonalRamp": [
+          "#55524b",
+          "#8a877e",
+          "#b8b5aa",
+          "#d6d4cb",
+          "#e4e2da",
+          "#f1f0ea",
+          "#f7f6f1",
+          "#fafaf7"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Stock",
+        "canonical": "#0b0b0c",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#131315",
+          "#1c1c1f",
+          "#2e2e31",
+          "#4a4a4e",
+          "#77777b",
+          "#a9a69c",
+          "#f2f0e8"
+        ]
+      },
+      "night-hot-red": {
+        "role": "primary",
+        "displayName": "Night Hot Red",
+        "canonical": "#ff6a45",
+        "tonalRamp": [
+          "#4a1608",
+          "#7a2410",
+          "#b33a1c",
+          "#e55a35",
+          "#ff6a45",
+          "#ff8c6e",
+          "#ffb09a",
+          "#ffd8cc"
+        ]
+      },
+      "on-hot-red": {
+        "role": "primary",
+        "displayName": "On Hot Red",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#404040",
+          "#737373",
+          "#a6a6a6",
+          "#d9d9d9",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "focus-blue": {
+        "role": "neutral",
+        "displayName": "Focus Blue",
+        "canonical": "#0b3d91",
+        "tonalRamp": [
+          "#030f24",
+          "#051b41",
+          "#07285e",
+          "#09347b",
+          "#0b3d91",
+          "#6081b8",
+          "#9db1d3",
+          "#dae2ee"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#f2f0e8",
+        "tonalRamp": [
+          "#3c3c3a",
+          "#6d6c68",
+          "#9d9c97",
+          "#ceccc5",
+          "#f2f0e8",
+          "#f7f5f0",
+          "#faf9f6",
+          "#fdfdfc"
+        ]
+      },
+      "night-muted-ink": {
+        "role": "neutral",
+        "displayName": "Night Muted Ink",
+        "canonical": "#a9a69c",
+        "tonalRamp": [
+          "#2a2a27",
+          "#4c4b46",
+          "#6e6c65",
+          "#908d85",
+          "#a9a69c",
+          "#c7c5bf",
+          "#dddbd7",
+          "#f2f2f0"
+        ]
+      },
+      "night-hairline": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "canonical": "#2e2e31",
+        "tonalRamp": [
+          "#0c0c0c",
+          "#151516",
+          "#1e1e20",
+          "#27272a",
+          "#2e2e31",
+          "#777779",
+          "#ababad",
+          "#e0e0e0"
+        ]
+      },
+      "night-cell": {
+        "role": "neutral",
+        "displayName": "Night Cell",
+        "canonical": "#131315",
+        "tonalRamp": [
+          "#050505",
+          "#090909",
+          "#0c0c0e",
+          "#101012",
+          "#131315",
+          "#666667",
+          "#a1a1a1",
+          "#dcdcdc"
+        ]
+      },
+      "night-on-hot-red": {
+        "role": "primary",
+        "displayName": "Night On Hot Red",
+        "canonical": "#0b0b0c",
+        "tonalRamp": [
+          "#030303",
+          "#050505",
+          "#070708",
+          "#09090a",
+          "#0b0b0c",
+          "#606061",
+          "#9d9d9e",
+          "#dadadb"
+        ]
+      },
+      "night-focus-yellow": {
+        "role": "neutral",
+        "displayName": "Focus Yellow",
+        "canonical": "#ffd84a",
+        "tonalRamp": [
+          "#403612",
+          "#736121",
+          "#a68c30",
+          "#d9b83f",
+          "#ffd84a",
+          "#ffe689",
+          "#ffefb7",
+          "#fff9e4"
+        ]
+      },
+      "code-ground": {
+        "role": "neutral",
+        "displayName": "Code Ground",
+        "canonical": "#0b0b0b",
+        "tonalRamp": [
+          "#030303",
+          "#050505",
+          "#070707",
+          "#090909",
+          "#0b0b0b",
+          "#606060",
+          "#9d9d9d",
+          "#dadada"
+        ]
+      },
+      "code-text": {
+        "role": "neutral",
+        "displayName": "Code Text",
+        "canonical": "#f2f0e8",
+        "tonalRamp": [
+          "#3c3c3a",
+          "#6d6c68",
+          "#9d9c97",
+          "#ceccc5",
+          "#f2f0e8",
+          "#f7f5f0",
+          "#faf9f6",
+          "#fdfdfc"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "The hero's first sentence, the user's loudest voice. Anton, uppercase, tight leading." },
-      "headline": { "displayName": "Headline", "purpose": "Every section h2, max 18ch." },
-      "title": { "displayName": "Title", "purpose": "Panel and card h3, and the user's lines in the transcript at larger size." },
-      "body": { "displayName": "Body", "purpose": "Prose in Hanken Grotesk, 65ch measure." },
-      "label": { "displayName": "Label", "purpose": "The agent's voice and all utility text: nav, buttons, chips, code, replies. JetBrains Mono." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero's first sentence, the user's loudest voice. Anton, uppercase, tight leading."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Every section h2, max 18ch."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel and card h3, and the user's lines in the transcript at larger size."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose in Hanken Grotesk, 65ch measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "The agent's voice and all utility text: nav, buttons, chips, code, replies. JetBrains Mono."
+      }
     },
     "shadows": [],
     "motion": [
-      { "name": "ease-out-quint", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Panel hover fill, button lift, transcript beat rise." },
-      { "name": "beat-reveal", "value": "opacity 0.3s ease-out, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Transcript lines arriving one at a time, 1.5s apart. Disabled under prefers-reduced-motion." },
-      { "name": "button-lift", "value": "transform 0.12s cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Copy button rises 2px on hover, drops 1px on press." }
+      {
+        "name": "ease-out-quint",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Panel hover fill, button lift, transcript beat rise."
+      },
+      {
+        "name": "beat-reveal",
+        "value": "opacity 0.3s ease-out, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Transcript lines arriving one at a time, 1.5s apart. Disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "button-lift",
+        "value": "transform 0.12s cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Copy button rises 2px on hover, drops 1px on press."
+      }
     ],
     "breakpoints": [
-      { "name": "narrow", "value": "40rem" },
-      { "name": "wide-hero", "value": "56rem" },
-      { "name": "wide-grid", "value": "64rem" }
+      {
+        "name": "narrow",
+        "value": "40rem"
+      },
+      {
+        "name": "wide-hero",
+        "value": "56rem"
+      },
+      {
+        "name": "wide-grid",
+        "value": "64rem"
+      }
     ]
   },
   "components": [
@@ -76,7 +374,6 @@
     {
       "name": "Install Tabs",
       "kind": "nav",
-      "refersTo": "button-replay",
       "description": "Underline tabs on an ink baseline; the selected tab carries a red underline.",
       "html": "<div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Claude Code plugin</button><button role=\"tab\" aria-selected=\"false\">skills.sh</button><button role=\"tab\" aria-selected=\"false\">Manual</button></div>",
       "css": ".ds-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid #0b0b0b; } .ds-tabs [role='tab'] { font: 600 0.88rem ui-monospace, monospace; background: none; color: #55524b; border: 0; border-bottom: 3px solid transparent; padding: 0.7rem 1rem; min-height: 2.75rem; margin-bottom: -1px; cursor: pointer; } .ds-tabs [role='tab']:hover { color: #0b0b0b; } .ds-tabs [role='tab'][aria-selected='true'] { color: #0b0b0b; border-bottom-color: #c93418; } .ds-tabs [role='tab']:focus-visible { outline: 3px solid #0b3d91; outline-offset: 3px; }"
@@ -84,7 +381,6 @@
     {
       "name": "Two Voices Exchange",
       "kind": "custom",
-      "refersTo": "chip",
       "description": "Signature: the user's line in giant Anton, the agent's reply small in mono, indented.",
       "html": "<div class=\"ds-exchange\"><p class=\"ds-you\">I need a pricing page for the new plan.</p><div class=\"ds-agent\"><p class=\"ds-who\">Agent</p><p>Here's what I think you want:</p></div></div>",
       "css": ".ds-exchange { display: grid; gap: 1.5rem; max-width: 40rem; } .ds-you { margin: 0; font: 400 3rem/0.95 Anton, 'Arial Narrow', sans-serif; text-transform: uppercase; color: #0b0b0b; } .ds-agent { margin-left: 3rem; font: 0.95rem/1.6 ui-monospace, monospace; color: #0b0b0b; } .ds-agent p { margin: 0 0 0.3rem; } .ds-who { font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: #c93418; }"
@@ -92,10 +388,25 @@
     {
       "name": "Heat Meter",
       "kind": "custom",
-      "refersTo": "chip",
       "description": "Three dots outlined in red, filled up to the level, with a mono label.",
       "html": "<span class=\"ds-heatwrap\"><span class=\"ds-heat\"><i data-on></i><i data-on></i><i></i></span><span class=\"ds-heatlabel\">default heat: medium</span></span>",
       "css": ".ds-heatwrap { display: inline-flex; align-items: center; gap: 0.5rem; } .ds-heat { display: inline-flex; gap: 0.3rem; } .ds-heat i { width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 1.5px solid #c93418; } .ds-heat i[data-on] { background: #c93418; } .ds-heatlabel { font: 500 0.82rem ui-monospace, monospace; color: #55524b; }"
+    },
+    {
+      "name": "Size Toggle",
+      "kind": "custom",
+      "refersTo": "size-toggle-selected",
+      "description": "A joined segmented radiogroup in one ink frame; the selected segment is ink with paper text.",
+      "html": "<div class=\"ds-sizes\" role=\"radiogroup\" aria-label=\"Brief size\"><button class=\"ds-size\" role=\"radio\" aria-checked=\"false\">line</button><button class=\"ds-size\" role=\"radio\" aria-checked=\"true\">card</button><button class=\"ds-size\" role=\"radio\" aria-checked=\"false\">page</button><button class=\"ds-size\" role=\"radio\" aria-checked=\"false\">full</button></div>",
+      "css": ".ds-sizes { display: flex; border: 1px solid #0b0b0b; width: fit-content; } .ds-size { font: 600 0.9rem ui-monospace, monospace; background: #fafaf7; color: #0b0b0b; border: 0; border-right: 1px solid #0b0b0b; padding: 0.55rem 1.2rem; min-height: 2.75rem; cursor: pointer; } .ds-size:last-child { border-right: 0; } .ds-size:hover { background: #f1f0ea; } .ds-size[aria-checked='true'] { background: #0b0b0b; color: #fafaf7; } .ds-size:focus-visible { outline: 3px solid #0b3d91; outline-offset: 3px; }"
+    },
+    {
+      "name": "Brief Sheet",
+      "kind": "card",
+      "refersTo": "sheet-card",
+      "description": "Signature: the rendered brief on a cell-filled sheet with an Anton title and Anton section heads.",
+      "html": "<div class=\"ds-sheet\"><h3>Brief: Pricing page</h3><dl><div><dt>Goal</dt><dd>Convert free users to Pro.</dd></div><div><dt>Audience</dt><dd>Existing free users.</dd></div></dl><h4>Constraints</h4><ul><li>Monthly pricing only at launch</li></ul></div>",
+      "css": ".ds-sheet { background: #f1f0ea; color: #0b0b0b; border: 1px solid #0b0b0b; padding: 1.5rem 1.4rem; max-width: 26rem; font: 1rem/1.55 system-ui, sans-serif; } .ds-sheet h3 { font: 400 1.8rem/1 Anton, 'Arial Narrow', sans-serif; text-transform: uppercase; margin: 0 0 1rem; } .ds-sheet dt { font-weight: 700; display: inline; margin-right: 0.35em; } .ds-sheet dt::after { content: ':'; } .ds-sheet dd { display: inline; margin: 0; } .ds-sheet h4 { font: 400 1.25rem Anton, 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.02em; margin: 1.1rem 0 0.25rem; } .ds-sheet ul { margin: 0; padding-left: 1.2rem; }"
     }
   ],
   "narrative": {
@@ -109,11 +420,31 @@
       "Light and dark are both first-class and follow the system."
     ],
     "rules": [
-      { "name": "The One Red Rule", "body": "Red marks the one thing to act on or notice in a region: the recommended answer, the primary action, the heat. Never use it for decoration, large fills, or more than one filled object per region.", "section": "colors" },
-      { "name": "The Ink Rule", "body": "Strong structure is 1px full-strength ink; soft structure is 1px Hairline. Neither is ever replaced by a shadow or a tint.", "section": "colors" },
-      { "name": "The Volume Rule", "body": "Size is the speaker. Anything the user says or the page asserts as a headline is Anton and large; anything the agent says is mono and small. Never set the agent's voice in the display face or the user's in mono.", "section": "typography" },
-      { "name": "The One Weight Rule", "body": "Anton is used at 400 only, uppercase, with balanced wrapping. Do not bold or lowercase it.", "section": "typography" },
-      { "name": "The No Shadow Rule", "body": "Nothing floats. A surface is either on the paper, ruled into a cell, or inverted to ink.", "section": "elevation" }
+      {
+        "name": "The One Red Rule",
+        "body": "Red marks the one thing to act on or notice in a region: the recommended answer, the primary action, the heat. Never use it for decoration, large fills, or more than one filled object per region.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Rule",
+        "body": "Strong structure is 1px full-strength ink; soft structure is 1px Hairline. Neither is ever replaced by a shadow or a tint.",
+        "section": "colors"
+      },
+      {
+        "name": "The Volume Rule",
+        "body": "Size is the speaker. Anything the user says or the page asserts as a headline is Anton and large; anything the agent says is mono and small. Never set the agent's voice in the display face or the user's in mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Weight Rule",
+        "body": "Anton is used at 400 only, uppercase, with balanced wrapping. Do not bold or lowercase it.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Shadow Rule",
+        "body": "Nothing floats. A surface is either on the paper, ruled into a cell, or inverted to ink.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "Do let scale carry hierarchy: Anton uppercase for assertions, mono for the agent, Hanken for reading.",

@@ -1,6 +1,7 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { TRANSCRIPT } from '@/lib/skills'
+import { BeatBody } from './Exchange'
 
 export function Transcript() {
   const [shown, setShown] = useState(TRANSCRIPT.length) // SSR + no-JS: full transcript
@@ -50,27 +51,7 @@ export function Transcript() {
           const visible = i < shown
           return (
             <li key={i} className={`beat ${b.from}`} data-visible={visible || undefined} aria-hidden={visible ? undefined : true}>
-              <span className="who">{b.from === 'you' ? 'You' : 'Agent'}</span>
-              {b.from === 'you' ? (
-                <p className="bubble">{b.text}</p>
-              ) : (
-                <div className="bubble">
-                  {b.lines.map((l, j) => (
-                    <p key={j}>{l}</p>
-                  ))}
-                  {b.note && <p className="note">{b.note}</p>}
-                  {b.chips && (
-                    <ul className="chips" aria-label="Answer options">
-                      {b.chips.map((c) => (
-                        <li key={c.label} className="chip" data-rec={c.recommended || undefined}>
-                          {c.label}
-                          {c.recommended && <span className="rec"> (Recommended)</span>}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              )}
+              <BeatBody beat={b} />
             </li>
           )
         })}

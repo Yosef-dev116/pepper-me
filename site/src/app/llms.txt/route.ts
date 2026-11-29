@@ -1,8 +1,13 @@
+import { getArticles } from '@/lib/articles'
 import { getVersion, REPO_URL, SITE_URL } from '@/lib/site'
 
 export const dynamic = 'force-static'
 
 export function GET() {
+  const articles = getArticles()
+  const articleList = articles.length
+    ? `## Articles\n\n${articles.map((a) => `- [${a.title}](${SITE_URL}/articles/${a.slug}): ${a.description}`).join('\n')}\n\n`
+    : ''
   const body = `# Pepper Me
 
 > Skills that give your agent the context it needs to do its best work. Agents get the one-line task; Pepper Me gives them the kickoff meeting. Current version: ${getVersion()}.
@@ -113,7 +118,7 @@ Each agent has a tool-mapping note in \`skills/*/references/<agent>-tools.md\`. 
 
 Desktop apps (Claude Desktop, ChatGPT desktop app, Cursor, Windsurf): [step-by-step install](${SITE_URL}/install/desktop).
 
-## Links
+${articleList}## Links
 
 - [Install in desktop apps](${SITE_URL}/install/desktop)
 - [Changelog](${SITE_URL}/changelog)
