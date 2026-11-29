@@ -1,7 +1,6 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { TRANSCRIPT } from '@/lib/skills'
-import { BeatBody } from './Exchange'
 
 const FIRST = 250 // ms before the user's line lands
 const LAND = 700 // ms the user's line needs to land

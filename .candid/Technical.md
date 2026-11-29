@@ -51,11 +51,11 @@ site/src/lib/          site.ts (repo/version reads), skills.ts (content data), b
 ## 4. React and TypeScript
 
 - Components are named exports, never default exports. Only Next.js route files (`page`, `layout`, `not-found`, `opengraph-image`) use `export default`. [observed 9/9 components, 0 default exports in `components/` and `lib/`]
-- `'use client'` appears only on components using state, effects or event handlers. Currently: `BriefSwitch`, `ChatWindow`, `CopyButton`, `InstallTabs`, `NavLink`, `Transcript`. Server components: `Exchange`, `Heat`, `HeroInstall`, `mdx-code`, `mdx-table`, `Panel`. [observed 12/12 consistent]
+- `'use client'` appears only on components using state, effects or event handlers. Currently: `BriefSwitch`, `ChatWindow`, `CopyButton`, `InstallPicker`, `MainNav`, `Transcript`. Server components: `Exchange`, `Heat`, `HeroInstall`, `mdx-code`, `mdx-table`, `Panel`. [observed 12/12 consistent]
 - `tsconfig.json` has `strict: true`. Never weaken it. No `any`: [observed 0 uses in `site/src`]. Use `unknown` and narrow.
 - Props are typed inline on the function signature for single-use components (see `CopyButton.tsx`) and as exported `type` aliases for shared data shapes (`Skill` in `lib/skills.ts`). Use `type`, not `interface`. [observed, no `interface` in `site/src`]
 - Interactive controls that change visible state announce it: `CopyButton.tsx` pairs the button with an `aria-live="polite"` `sr-only` status. Copy that pattern for any new transient state.
-- Every `<button>` outside a `<form>` sets `type="button"`. [observed 4/5 files with buttons] Known exceptions: `site/src/components/InstallTabs.tsx:33` (tab buttons; add the attribute when next touched).
+- Every `<button>` outside a `<form>` sets `type="button"`. [observed 5/5 files with buttons]
 - `dangerouslySetInnerHTML` is allowed only for build-time HTML from repo-owned Markdown (`app/changelog/page.tsx`, via `marked` on `CHANGELOG.md`). Never pass user input, query strings or env values into it. Known exceptions: `app/changelog/page.tsx`, and the JSON-LD script in `app/articles/[[...slug]]/page.tsx` (built from `lib/articles.ts`, with `<` escaped).
 
 ## 5. Styling and Design
