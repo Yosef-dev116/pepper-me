@@ -51,7 +51,7 @@ site/src/lib/          site.ts (repo/version reads), skills.ts (content data), b
 ## 4. React and TypeScript
 
 - Components are named exports, never default exports. Only Next.js route files (`page`, `layout`, `not-found`, `opengraph-image`) use `export default`. [observed 9/9 components, 0 default exports in `components/` and `lib/`]
-- `'use client'` appears only on components using state, effects or event handlers. Currently: `BriefSwitch`, `ChatWindow`, `CopyButton`, `InstallTabs`, `Transcript`. Server components: `Heat`, `HeroInstall`, `Panel`, `mdx-code`. [observed 9/9 consistent]
+- `'use client'` appears only on components using state, effects or event handlers. Currently: `BriefSwitch`, `ChatWindow`, `CopyButton`, `InstallTabs`, `NavLink`, `Transcript`. Server components: `Exchange`, `Heat`, `HeroInstall`, `mdx-code`, `mdx-table`, `Panel`. [observed 12/12 consistent]
 - `tsconfig.json` has `strict: true`. Never weaken it. No `any`: [observed 0 uses in `site/src`]. Use `unknown` and narrow.
 - Props are typed inline on the function signature for single-use components (see `CopyButton.tsx`) and as exported `type` aliases for shared data shapes (`Skill` in `lib/skills.ts`). Use `type`, not `interface`. [observed, no `interface` in `site/src`]
 - Interactive controls that change visible state announce it: `CopyButton.tsx` pairs the button with an `aria-live="polite"` `sr-only` status. Copy that pattern for any new transient state.

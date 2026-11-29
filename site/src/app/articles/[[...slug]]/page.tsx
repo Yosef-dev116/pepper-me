@@ -67,13 +67,14 @@ function jsonLd(article: Article) {
       dateModified: lastUpdated(article),
       mainEntityOfPage: url,
       url,
+      image: `${SITE_URL}/opengraph-image`,
       author: {
         '@type': 'Person',
         name: AUTHOR.name,
         url: AUTHOR.url,
         affiliation: { '@type': 'Organization', name: AUTHOR.org, url: AUTHOR.url },
       },
-      publisher: { '@type': 'Organization', name: 'Pepper Me', url: SITE_URL },
+      publisher: { '@type': 'Organization', name: 'Pepper Me', url: SITE_URL, logo: `${SITE_URL}/icon.svg` },
     },
   ]
   if (article.faq?.length) {

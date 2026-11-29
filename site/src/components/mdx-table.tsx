@@ -30,7 +30,11 @@ export function Table({ children, ...props }: { children?: ReactNode }) {
             cloneElement(
               tr,
               undefined,
-              elements(tr.props.children).map((td, i) => (headers[i] ? cloneElement(td, { 'data-label': headers[i] }) : td)),
+              elements(tr.props.children).map((td, i) =>
+                // One wrapper per cell, so a stacked mobile cell has exactly two grid items:
+                // the ::before label and this span, however much inline formatting it holds.
+                cloneElement(td, headers[i] ? { 'data-label': headers[i] } : {}, <span className="cell">{td.props.children}</span>),
+              ),
             ),
           ),
         ),
