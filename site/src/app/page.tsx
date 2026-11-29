@@ -32,6 +32,8 @@ export default function Home() {
               </a>
               {' · '}
               <Link href="/#install">Other agents</Link>
+              {' · '}
+              <Link href="/install/desktop">Desktop apps</Link>
             </p>
           </div>
           <ChatWindow />
@@ -135,6 +137,9 @@ export default function Home() {
         <InstallTabs commands={INSTALL} />
         <p className="lede">
           Then type <code>pepper me</code>. Works in Claude Code, Gemini CLI, GitHub Copilot CLI, Codex, Cursor, Antigravity, Devin CLI, Factory Droid, Grok Build CLI, Kimi Code, OpenCode, Pi, Qwen Code, Hermes Agent and Muse Code. <Link href="/skills/pepper-me">Usage and options</Link>.
+        </p>
+        <p className="lede">
+          Using a desktop app? See <Link href="/install/desktop">install steps for Claude Desktop, ChatGPT, Cursor and Windsurf</Link>.
         </p>
       </section>
 
