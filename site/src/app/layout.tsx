@@ -3,6 +3,7 @@ import { Anton, Hanken_Grotesk, JetBrains_Mono } from 'next/font/google'
 import Link from 'next/link'
 import Script from 'next/script'
 import { LinkTracker } from '@/components/LinkTracker'
+import { getArticles } from '@/lib/articles'
 import { EVENTS } from '@/lib/events'
 import { getVersion, REPO_URL, SITE_URL } from '@/lib/site'
 import './globals.css'
@@ -37,6 +38,7 @@ const FATHOM_SITE_ID = process.env.NEXT_PUBLIC_FATHOM_SITE_ID
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const version = getVersion()
+  const hasArticles = getArticles().length > 0
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
@@ -62,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/#skills">Skills</Link>
             <Link href="/skills/pepper-me">pepper-me</Link>
             <Link href="/skills/pepper-me-init">pepper-me-init</Link>
+            {hasArticles && <Link href="/articles">Articles</Link>}
             <Link href="/changelog">Changelog</Link>
             <a href={REPO_URL} data-track={EVENTS.githubHeader}>
               GitHub
@@ -83,6 +86,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   MIT license
                 </a>
               </li>
+              {hasArticles && (
+                <li>
+                  <Link href="/articles">Articles</Link>
+                </li>
+              )}
               <li>
                 <Link href="/changelog">Changelog</Link>
               </li>

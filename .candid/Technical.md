@@ -43,7 +43,7 @@ site/src/lib/          site.ts (repo/version reads), skills.ts (content data), b
 - `lib/` imports nothing from `components/` or `app/`. `components/` may import from `@/lib/*`, sibling components via `./`, and framework packages (`next/link`), never from `@/app/*`. [observed 9/9 components, 0 violations]
 - Use the `@/` alias (`tsconfig.json` `paths`) for cross-directory imports, not `../../`. [observed in `app/layout.tsx`, `app/llms.txt/route.ts`]
 - Site content (skill names, commands, summaries, install commands) lives in `lib/skills.ts` and `lib/site.ts`, not inline in components. When copy changes, edit there. `lib/skills.ts` carries "Source: README.md" comments: keep them accurate.
-- Every site claim must trace to repo files (`PRODUCT.md`). Version shown on the site comes from `.claude-plugin/plugin.json` via `getVersion()` in `lib/site.ts`. Never hardcode a version string.
+- Every site claim must trace to repo files (`PRODUCT.md`). Exception: articles (`lib/articles.ts`, `content/articles/`) aren't governed by `PRODUCT.md`. Their rule: opinion can stand without a source, stats and outside facts need a dated, linked source, and Pepper Me facts trace to the repo. Version shown on the site comes from `.claude-plugin/plugin.json` via `getVersion()` in `lib/site.ts`. Never hardcode a version string.
 - `site/next.config.mjs` sets `output: 'export'`. No route may require a server at runtime: no `cookies()`, `headers()`, route handlers without `export const dynamic = 'force-static'`, or `next/image` optimization. [observed: `llms.txt/route.ts` sets `force-static`; `images.unoptimized: true`]
 - `site/src/lib/site.ts` reads `../CHANGELOG.md` and `../.claude-plugin/plugin.json` via `process.cwd()`. Build and dev must run from `site/`.
 - Environment variables: `NEXT_PUBLIC_FATHOM_SITE_ID` (analytics, loaded only when set) and `NEXT_PUBLIC_SITE_URL` (default `https://www.pepperme.dev`). Any new variable needs a default and a line in `PROJECT.md`.
@@ -56,7 +56,7 @@ site/src/lib/          site.ts (repo/version reads), skills.ts (content data), b
 - Props are typed inline on the function signature for single-use components (see `CopyButton.tsx`) and as exported `type` aliases for shared data shapes (`Skill` in `lib/skills.ts`). Use `type`, not `interface`. [observed, no `interface` in `site/src`]
 - Interactive controls that change visible state announce it: `CopyButton.tsx` pairs the button with an `aria-live="polite"` `sr-only` status. Copy that pattern for any new transient state.
 - Every `<button>` outside a `<form>` sets `type="button"`. [observed 4/5 files with buttons] Known exceptions: `site/src/components/InstallTabs.tsx:33` (tab buttons; add the attribute when next touched).
-- `dangerouslySetInnerHTML` is allowed only for build-time HTML from repo-owned Markdown (`app/changelog/page.tsx`, via `marked` on `CHANGELOG.md`). Never pass user input, query strings or env values into it. Known exception: `app/changelog/page.tsx`.
+- `dangerouslySetInnerHTML` is allowed only for build-time HTML from repo-owned Markdown (`app/changelog/page.tsx`, via `marked` on `CHANGELOG.md`). Never pass user input, query strings or env values into it. Known exceptions: `app/changelog/page.tsx`, and the JSON-LD script in `app/articles/[[...slug]]/page.tsx` (built from `lib/articles.ts`, with `<` escaped).
 
 ## 5. Styling and Design
 
