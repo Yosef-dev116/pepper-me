@@ -1,7 +1,7 @@
 import type { Beat } from '@/lib/skills'
 
-// One beat of a You/Agent exchange. Shared by the animated home-page Transcript and
-// the static Exchange used in articles, so both speak in the same two voices.
+// One beat of a You/Agent exchange, used by the static Exchange in articles. The animated
+// home-page Transcript renders its own typed lines, so keep the two in the same two voices.
 export function BeatBody({ beat }: { beat: Beat }) {
   return (
     <>

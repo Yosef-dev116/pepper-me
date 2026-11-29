@@ -1,11 +1,14 @@
-export const metadata = {
+import { pageMeta } from '@/lib/meta'
+
+export const metadata = pageMeta({
   title: 'Install in desktop apps',
   description: 'How to add Pepper Me to Claude Desktop, the ChatGPT desktop app, Cursor and Windsurf, with what each app’s docs say.',
-}
+  path: '/install/desktop',
+})
 
 # Install in desktop apps
 
-> Pepper Me is a set of skills. This page covers desktop apps that can load a skill folder. For terminal agents, see [Install](/#install).
+Pepper Me is a set of skills. This page covers desktop apps that can load a skill folder. For terminal agents, see [Install](/#install).
 
 Each skill is a folder with a `SKILL.md` file. The steps below were written from each app's current docs, linked in each section. These are install steps only. We have not run the skills in each app. If a label differs in your version, follow the linked doc.
 

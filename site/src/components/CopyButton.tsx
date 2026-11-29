@@ -1,30 +1,50 @@
 'use client'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { track } from '@/lib/track'
 
-export function CopyButton({ text, label = 'Copy', event }: { text: string; label?: string; event: string }) {
-  const [done, setDone] = useState(false)
+type State = 'idle' | 'done' | 'failed'
+
+/** Copies text. `what` names the thing for screen readers ("install command"); the visible label stays short. */
+export function CopyButton({
+  text,
+  label = 'Copy',
+  what,
+  event,
+}: {
+  text: string
+  label?: string
+  what?: string
+  event: string
+}) {
+  const [state, setState] = useState<State>('idle')
   const t = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => () => void (t.current && clearTimeout(t.current)), [])
+
+  function settle(next: State, ms: number) {
+    setState(next)
+    if (t.current) clearTimeout(t.current)
+    t.current = setTimeout(() => setState('idle'), ms)
+  }
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(text)
-      setDone(true)
+      settle('done', 2000)
       track(event)
-      if (t.current) clearTimeout(t.current)
-      t.current = setTimeout(() => setDone(false), 2000)
     } catch {
-      setDone(false)
+      settle('failed', 4000)
     }
   }
 
   return (
     <>
-      <button type="button" className="copy" data-done={done || undefined} onClick={copy}>
-        {done ? 'Copied' : label}
+      <button type="button" className="copy" data-state={state === 'idle' ? undefined : state} onClick={copy}>
+        {state === 'done' ? 'Copied' : state === 'failed' ? 'Select and copy' : label}
+        {state === 'idle' && what && <span className="sr-only"> {what}</span>}
       </button>
       <span className="sr-only" role="status" aria-live="polite">
-        {done ? 'Copied to clipboard' : ''}
+        {state === 'done' ? 'Copied to clipboard' : state === 'failed' ? "Couldn't copy. Select the text and copy it." : ''}
       </span>
     </>
   )

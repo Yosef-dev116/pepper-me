@@ -1,10 +1,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { REPO_URL } from './site-urls'
+
+export { REPO_URL, SITE_URL } from './site-urls'
 
 const repoRoot = path.resolve(process.cwd(), '..')
-
-export const REPO_URL = 'https://github.com/ron-myers/pepper-me'
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.pepperme.dev'
 
 export function getVersion(): string {
   const raw = fs.readFileSync(path.join(repoRoot, '.claude-plugin/plugin.json'), 'utf8')
@@ -31,7 +31,8 @@ droid plugin install pepper-me@pepper-me`,
   grok: `grok plugin install ron-myers/pepper-me --trust`,
   kimi: `/plugins install ${REPO_URL}`,
   opencode: `git clone ${REPO_URL}.git
-# then add to opencode.json: "skills": ["/path/to/pepper-me/skills"]`,
+# then add your clone's absolute path to opencode.json:
+# "skills": ["/absolute/path/to/pepper-me/skills"]`,
   pi: `pi install git:github.com/ron-myers/pepper-me`,
   qwen: `qwen extensions install ron-myers/pepper-me`,
   hermes: `hermes plugins install ron-myers/pepper-me --enable`,

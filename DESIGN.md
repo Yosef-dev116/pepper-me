@@ -20,10 +20,13 @@ colors:
   night-focus-yellow: "#ffd84a"
   code-ground: "#0b0b0b"
   code-text: "#f2f0e8"
+  code-rule: "#3a3a3d"
+  code-muted: "#b8b5aa"
+  code-focus-yellow: "#ffd84a"
 typography:
   display:
     fontFamily: "Anton, Arial Narrow, sans-serif"
-    fontSize: "clamp(3.6rem, 12.5vw, 10.5rem)"
+    fontSize: "clamp(3.35rem, 12.5vw, 10.5rem)"
     fontWeight: 400
     lineHeight: 0.88
     letterSpacing: "-0.005em"
@@ -103,6 +106,15 @@ components:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
     height: "2.75rem"
+  agent-cell:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "0.7rem 0.9rem"
+    height: "2.75rem"
+  agent-cell-selected:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
   sheet-card:
     backgroundColor: "{colors.cell}"
     textColor: "{colors.ink}"
@@ -114,7 +126,7 @@ components:
 
 <!-- impeccable:design-map -->
 Name: Pepper Me
-Colors: primary: hot-red #c93418; neutral: paper #fafaf7; primary: night-hot-red #ff6a45; primary: on-hot-red #ffffff; primary: night-on-hot-red #0b0b0c; neutral: ink #0b0b0b (+12 more in the sidecar)
+Colors: primary: hot-red #c93418; tertiary: code-focus-yellow #ffd84a; neutral: paper #fafaf7; primary: night-hot-red #ff6a45; neutral: ink #0b0b0b; neutral: muted-ink #55524b (+5 more in the sidecar)
 Fonts: Anton (display, headline, title); Hanken Grotesk (body); JetBrains Mono (label)
 Spacing: xs 0.5rem, sm 1rem, md 1.25rem, lg 2.5rem, xl 6rem
 Radius: none 0px, dot 50%

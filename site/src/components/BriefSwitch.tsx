@@ -1,8 +1,9 @@
 'use client'
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { SIZES, briefFor, toMarkdown, type Size } from '@/lib/brief'
 import { CopyButton } from './CopyButton'
 import { EVENTS } from '@/lib/events'
+import { rovingIndex } from '@/lib/roving'
 import { track } from '@/lib/track'
 
 export function BriefSwitch() {
@@ -11,22 +12,38 @@ export function BriefSwitch() {
   const b = briefFor(size)
   const info = SIZES.find((s) => s.id === size)!
   const md = toMarkdown(size)
+  const refs = useRef<(HTMLButtonElement | null)[]>([])
+
+  function pick(next: Size) {
+    if (next === size) return
+    setSize(next)
+    track(EVENTS.briefSize(next))
+  }
+
+  function onKey(e: React.KeyboardEvent, i: number) {
+    const n = rovingIndex(e.key, i, SIZES.length)
+    if (n === null) return
+    e.preventDefault()
+    pick(SIZES[n].id)
+    refs.current[n]?.focus()
+  }
 
   return (
     <div className="briefswitch">
-      <div role="radiogroup" aria-label="Brief size" className="sizes">
-        {SIZES.map((s) => (
+      <div role="radiogroup" aria-label="Brief size" aria-describedby={`${id}-c`} className="sizes">
+        {SIZES.map((s, i) => (
           <button
             key={s.id}
+            ref={(el) => {
+              refs.current[i] = el
+            }}
             type="button"
             role="radio"
             aria-checked={size === s.id}
+            tabIndex={size === s.id ? 0 : -1}
             className="size"
-            onClick={() => {
-              if (s.id === size) return
-              setSize(s.id)
-              track(EVENTS.briefSize(s.id))
-            }}
+            onClick={() => pick(s.id)}
+            onKeyDown={(e) => onKey(e, i)}
           >
             {s.id}
           </button>
@@ -35,7 +52,7 @@ export function BriefSwitch() {
       <p className="contains" id={`${id}-c`}>
         <code>{size}</code>: {info.contains}.
       </p>
-      <div className="duo" aria-describedby={`${id}-c`}>
+      <div className="duo">
         <article className="sheetcard" aria-label="Rendered brief">
           <h3>{b.title}</h3>
           {size === 'line' ? (
@@ -70,7 +87,7 @@ export function BriefSwitch() {
         <div className="code">
           <div className="codebar">
             <span>.pepper-me/brief.md</span>
-            <CopyButton text={md} event={EVENTS.copyBrief(size)} />
+            <CopyButton text={md} what="brief markdown" event={EVENTS.copyBrief(size)} />
           </div>
           <pre tabIndex={0}>
             <code>{md}</code>

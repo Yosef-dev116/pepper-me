@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { EVENTS } from '@/lib/events'
 import Link from 'next/link'
 import { Panel } from '@/components/Panel'
@@ -6,9 +7,11 @@ import { HeroInstall } from '@/components/HeroInstall'
 import { ChatWindow } from '@/components/ChatWindow'
 import { Transcript } from '@/components/Transcript'
 import { BriefSwitch } from '@/components/BriefSwitch'
-import { InstallTabs } from '@/components/InstallTabs'
+import { InstallPicker } from '@/components/InstallPicker'
 import { SKILLS, STEPS, WHY } from '@/lib/skills'
 import { INSTALL, REPO_URL } from '@/lib/site'
+
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 export default function Home() {
   return (
@@ -16,7 +19,7 @@ export default function Home() {
       {/* 1. Hero: two voices */}
       <section className="page hero" aria-labelledby="h-hero">
         <h1 id="h-hero">
-          <span className="voice-you">Agents get the one-line task.</span>
+          <span className="voice-you">Agents get the <span className="nobr">one-line task.</span></span>
           <span className="voice-pepper">Pepper Me gives them the kickoff meeting.</span>
         </h1>
         <div className="hero-foot">
@@ -30,9 +33,7 @@ export default function Home() {
               <a href={REPO_URL} data-track={EVENTS.githubHero}>
                 See it on GitHub
               </a>
-              {' · '}
               <Link href="/#install">Other agents</Link>
-              {' · '}
               <Link href="/install/desktop">Desktop apps</Link>
             </p>
           </div>
@@ -76,8 +77,8 @@ export default function Home() {
             <Panel
               as="li"
               key={s.slug}
-              tab={s.status}
-              tone={s.slug === 'pepper-me' ? 'yellow' : 'blue'}
+              tab={s.scope}
+              tone={s.slug === 'pepper-me' ? 'accent' : 'default'}
               title={s.name}
               summary={s.summary}
               extra={
@@ -97,7 +98,7 @@ export default function Home() {
         <p className="lede">Skip the kickoff and your agent fills every gap with a guess, then builds on it. <code>pepper me</code> asks the questions a good colleague would in a 30-minute kickoff, so the guesses become answers you gave. Anything you leave open goes into the brief as a stated assumption you can veto before work begins.</p>
         <ol className="grid steps">
           {STEPS.map((s, i) => (
-            <Panel as="li" key={s.title} tab={`Step ${i + 1}`} tone={i === 4 ? 'yellow' : 'paper'} title={s.title} summary={s.body} />
+            <Panel as="li" key={s.title} tab={`Step ${i + 1}`} tone={i === 4 ? 'accent' : 'default'} title={s.title} summary={s.body} />
           ))}
         </ol>
       </section>
@@ -116,7 +117,7 @@ export default function Home() {
         <h2 id="h-why">Why it works</h2>
         <ul className="grid why">
           {WHY.map((w) => (
-            <Panel as="li" key={w.title} tab="pepper-me" title={w.title} summary={w.body} />
+            <Panel as="li" key={w.title} title={w.title} summary={w.body} />
           ))}
         </ul>
       </section>
@@ -131,20 +132,7 @@ export default function Home() {
         <BriefSwitch />
       </section>
 
-      {/* 8. Install */}
-      <section className="page" id="install" aria-labelledby="h-install">
-        <h2 id="h-install">Install</h2>
-        <p className="lede">Pick the agent you use. Not sure? Start with skills.sh, the first tab: one command for Claude Code, Codex, Cursor and other agents.</p>
-        <InstallTabs commands={INSTALL} />
-        <p className="lede">
-          Then type <code>pepper me</code>. Works in Claude Code, Gemini CLI, GitHub Copilot CLI, Codex, Cursor, Antigravity, Devin CLI, Factory Droid, Grok Build CLI, Kimi Code, OpenCode, Pi, Qwen Code, Hermes Agent and Muse Code. <Link href="/skills/pepper-me">Usage and options</Link>.
-        </p>
-        <p className="lede">
-          Using a desktop app? See <Link href="/install/desktop">install steps for Claude Desktop, ChatGPT, Cursor and Windsurf</Link>.
-        </p>
-      </section>
-
-      {/* 9. Configurable: answer once */}
+      {/* 8. Configurable: answer once */}
       <section className="page" id="remember" aria-labelledby="h-remember">
         <h2 id="h-remember">Answer once. Pepper Me remembers.</h2>
         <p className="lede">
@@ -155,7 +143,7 @@ export default function Home() {
           <Panel
             as="li"
             tab="Per project"
-            tone="yellow"
+            tone="accent"
             title="Run init once"
             summary="It reads your repo, asks only what it can't find, and writes PROJECT.md. pepper me reads that file first and never asks what it already answers."
             extra={
@@ -178,6 +166,21 @@ export default function Home() {
             action={{ href: '/skills/pepper-me', label: 'See the options' }}
           />
         </ul>
+      </section>
+
+      {/* 9. Install: the page ends on the action */}
+      <section className="page" id="install" aria-labelledby="h-install">
+        <h2 id="h-install">Install</h2>
+        <InstallPicker commands={INSTALL} />
+        <p className="lede">
+          Using a desktop app? See <Link href="/install/desktop">install steps for Claude Desktop, ChatGPT, Cursor and Windsurf</Link>.
+        </p>
+        <p className="last-word">
+          Then type <span className="last-cmd">pepper me</span>.
+        </p>
+        <p className="alt">
+          <Link href="/skills/pepper-me">Usage and options</Link>
+        </p>
       </section>
     </>
   )
