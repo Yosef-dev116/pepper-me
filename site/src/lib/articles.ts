@@ -16,6 +16,8 @@ export type Article = {
   updated?: string
   // Mirror the article's FAQ section word for word. It becomes FAQPage structured data.
   faq?: FaqItem[]
+  // Which skill page the article's end links to. Defaults to pepper-me.
+  skill?: 'pepper-me' | 'pepper-me-init'
   // Static import path, e.g. () => import('@/content/articles/my-slug.mdx').
   body: () => Promise<{ default: ComponentType }>
 }
@@ -55,10 +57,10 @@ export function lastUpdated(a: Article): string {
   return a.updated ?? a.date
 }
 
-export function formatDate(iso: string): string {
+export function formatDate(iso: string, month: 'long' | 'short' = 'long'): string {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
     year: 'numeric',
-    month: 'long',
+    month,
     day: 'numeric',
     timeZone: 'UTC',
   })

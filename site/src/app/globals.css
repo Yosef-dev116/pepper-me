@@ -55,7 +55,9 @@ a:hover { color: var(--accent); }
 .skip:focus { top: 1rem; }
 
 code, pre { font-family: var(--font-m); }
-:not(pre) > code { font-size: 0.88em; border: 1px solid var(--hair); padding: 0.08em 0.4em; overflow-wrap: anywhere; background: var(--cell); }
+:not(pre) > code { font-size: 0.88em; border: 1px solid var(--hair); padding: 0.08em 0.4em; overflow-wrap: anywhere; background: var(--cell); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* Ligatures turn characters like >- into arrows, which changes what a reader types. */
+code, pre { font-variant-ligatures: none; }
 
 /* ---------- header / footer ---------- */
 .top { max-width: 80rem; margin: 0 auto; padding: 1.25rem 1.25rem 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--hair); }
@@ -282,7 +284,7 @@ h2 + .grid, h2 + .narration { margin-top: 1.75rem; }
 /* Article titles are sentences, so they take the Headline step, not the doc-title step. */
 .article h1 { font-size: clamp(2.6rem, 6.5vw, 5rem); line-height: 0.95; max-width: 20ch; overflow-wrap: break-word; }
 .article header { margin-bottom: 2.5rem; }
-.article .lede, .article .prose :is(p, li), .articles .panel p { text-wrap: pretty; }
+.article .lede, .article .prose :is(p, li), .articles .panel p, .disclosure { text-wrap: pretty; }
 .byline { border-top: 1px solid var(--rule); padding-top: 1rem; }
 
 /* Code: only shell blocks are actions. Other blocks get a quiet Copy and no "text" label. */
@@ -291,11 +293,12 @@ h2 + .grid, h2 + .narration { margin-top: 1.75rem; }
 .article .code[data-lang='text'] .codebar > span:first-child { display: none; }
 .article .code[data-lang='text'] .codebar { justify-content: flex-end; }
 
-/* Exchange: the home-page transcript, set at article scale. */
-.prose .exchange { max-width: 100%; gap: 1.75rem; margin: 2rem 0 2.25rem; }
+/* Exchange: the home-page transcript, set at article scale and framed as an exhibit,
+   with the You line one step below the section headings so it never reads as one. */
+.prose .exchange { max-width: 100%; gap: 1.75rem; margin: 2rem 0 2.25rem; padding: 1.5rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--hair); }
 .prose .exchange li { margin-bottom: 0; }
-.exchange .beat.you .bubble { font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
-.exchange .beat.agent { margin-left: clamp(0rem, 5vw, 3.5rem); }
+.exchange .beat.you .bubble { font-size: clamp(1.5rem, 2.8vw, 2rem); line-height: 1; }
+.exchange .beat.agent { margin-left: clamp(1rem, 5vw, 3.5rem); }
 .exchange .beat .bubble p { max-width: 60ch; }
 
 /* End of an article: disclosure, one red action, then more to read. */
@@ -303,6 +306,7 @@ h2 + .grid, h2 + .narration { margin-top: 1.75rem; }
 .disclosure { margin: 0; max-width: 65ch; }
 .next { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; margin: 2rem 0 0; font: 600 0.9rem var(--font-m); }
 .next a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.article-end section .next { margin-top: 1rem; }
 .next a:not(.go)::after { content: ' \2192'; white-space: pre; }
 .go { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); padding: 0 1.1rem; font-weight: 700; text-decoration: none; transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1); }
 .go:hover { color: var(--on-accent); transform: translateY(-2px); }
@@ -319,20 +323,39 @@ h2 + .grid, h2 + .narration { margin-top: 1.75rem; }
 .articles .panel :is(h2, h3) a { text-decoration: none; }
 .articles .panel :is(h2, h3) a:hover { text-decoration: underline; }
 .articles .panel :is(h2, h3) a::after { content: ''; position: absolute; inset: 0; }
+/* Focus outlines the whole card (the real target), not the ragged title text. */
+.articles .panel :is(h2, h3) a:focus-visible { outline: none; }
+.articles .panel :is(h2, h3) a:focus-visible::after { outline: 3px solid var(--focus); outline-offset: -3px; }
+.articles .panel > p.meta { flex-wrap: nowrap; white-space: nowrap; }
 .articles .panel > p.meta { margin-top: auto; }
-@media (min-width: 48rem) { .articles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 72rem) { .articles-index .articles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 48rem) {
+  .articles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* The newest article leads the index at full width. */
+  .articles-index .articles > :first-child { grid-column: 1 / -1; padding: 1.75rem 1.75rem 1.9rem; }
+  .articles-index .articles > :first-child h2 { font-size: clamp(2.6rem, 6.5vw, 5rem); line-height: 0.95; max-width: 20ch; }
+  .articles-index .articles > :first-child > p:not(.meta) { font-size: 1.15rem; max-width: 60ch; }
+}
 .feed { margin-top: 1.5rem; }
 
 /* Narrow screens: wrap long lines and stack table rows into labelled cards. */
 @media (max-width: 40rem) {
-  .article .code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-  .article .tablewrap { overflow: visible; border: 0; }
-  .article .prose table { min-width: 0; }
-  .article .prose thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .article .prose tr { display: block; border: 1px solid var(--rule); }
-  .article .prose tr + tr { border-top: 0; }
-  .article .prose td { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.75rem; border-bottom: 1px solid var(--hair); }
-  .article .prose tr td:last-child { border-bottom: 0; }
-  .article .prose td::before { content: attr(data-label); font: 600 0.75rem/1.5 var(--font-m); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  /* Prose and output blocks wrap; commands keep their lines and scroll, so they copy and read intact. */
+  .article .code:not([data-primary]) pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .exchange .beat.agent { margin-left: 1rem; }
+  /* Tables of short values keep the grid and scroll, with the first column pinned. */
+  .article [data-layout='scroll'] :is(th, td):first-child { position: sticky; left: 0; z-index: 1; background: var(--bg); }
+  /* A drawn rule, since collapsed table borders don't travel with a sticky cell. */
+  .article [data-layout='scroll'] :is(th, td):first-child::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 1px; background: var(--hair); }
+  .article [data-layout='scroll'] th:first-child { background: var(--cell); }
+  /* Tables of sentences stack into cards, headed by their first cell. */
+  .article [data-layout='stack'] { overflow: visible; border: 0; }
+  .article [data-layout='stack'] table { min-width: 0; }
+  .article [data-layout='stack'] thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .article [data-layout='stack'] tr { display: block; border: 1px solid var(--rule); }
+  .article [data-layout='stack'] tr + tr { border-top: 0; }
+  .article [data-layout='stack'] td { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.75rem; border-bottom: 1px solid var(--hair); }
+  .article [data-layout='stack'] td:first-child { display: block; background: var(--cell); font-weight: 700; }
+  .article [data-layout='stack'] td:first-child::before { content: none; }
+  .article [data-layout='stack'] tr td:last-child { border-bottom: 0; }
+  .article [data-layout='stack'] td::before { content: attr(data-label); font: 600 0.75rem/1.5 var(--font-m); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 }

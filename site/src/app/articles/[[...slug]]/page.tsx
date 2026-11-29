@@ -96,11 +96,11 @@ function Dates({ article }: { article: Article }) {
   return (
     <>
       <span>
-        <time dateTime={article.date}>{formatDate(article.date)}</time>
+        <time dateTime={article.date}>{formatDate(article.date, 'short')}</time>
       </span>
       {updated !== article.date && (
         <span>
-          Updated <time dateTime={updated}>{formatDate(updated)}</time>
+          Updated <time dateTime={updated}>{formatDate(updated, 'short')}</time>
         </span>
       )}
     </>
@@ -120,6 +120,10 @@ function ArticleCards({ articles, level }: { articles: Article[]; level: 'h2' | 
           <p className="meta fine">
             <Dates article={a} />
           </p>
+          {/* The whole card is the link (the title's ::after), so this is a visual cue only. */}
+          <span className="act" aria-hidden="true">
+            Read
+          </span>
         </li>
       ))}
     </ul>
@@ -150,6 +154,8 @@ function ArticleEnd({ current }: { current: Article }) {
   const more = getArticles()
     .filter((a) => a.slug !== current.slug)
     .slice(0, 2)
+  const skill = current.skill ?? 'pepper-me'
+  const all = <Link href="/articles">All articles</Link>
   return (
     <footer className="article-end">
       <p className="disclosure fine">{DISCLOSURE}</p>
@@ -157,13 +163,14 @@ function ArticleEnd({ current }: { current: Article }) {
         <a className="go" href="/#install" data-track={EVENTS.articleInstall}>
           Install Pepper Me
         </a>
-        <Link href="/skills/pepper-me">How pepper-me works</Link>
-        <Link href="/articles">All articles</Link>
+        <Link href={`/skills/${skill}`}>How {skill} works</Link>
+        {more.length === 0 && all}
       </nav>
       {more.length > 0 && (
         <section aria-labelledby="h-more">
           <h2 id="h-more">More articles</h2>
           <ArticleCards articles={more} level="h3" />
+          <p className="next">{all}</p>
         </section>
       )}
     </footer>
