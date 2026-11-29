@@ -1,7 +1,10 @@
-export const metadata = {
+import { pageMeta } from '@/lib/meta'
+
+export const metadata = pageMeta({
   title: 'pepper-me-init',
   description: 'Type pepper me init. Your agent reads your repo, asks only what it can’t find, and writes PROJECT.md.',
-}
+  path: '/skills/pepper-me-init',
+})
 
 # pepper-me-init
 

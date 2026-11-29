@@ -3,7 +3,7 @@ export type Skill = {
   name: string
   command: string
   summary: string
-  status: 'Available'
+  scope: string
   heat: 1 | 2 | 3
 }
 
@@ -14,7 +14,7 @@ export const SKILLS: Skill[] = [
     name: 'pepper-me',
     command: 'pepper me',
     summary: 'A kickoff meeting before any task. Your agent asks, you answer, you approve a brief.',
-    status: 'Available',
+    scope: 'Per task',
     heat: 2,
   },
   {
@@ -23,7 +23,7 @@ export const SKILLS: Skill[] = [
     command: 'pepper me init',
     summary:
       'The same idea for a whole project. Interviews you once and writes PROJECT.md, the context file your agent reads every session.',
-    status: 'Available',
+    scope: 'Per project',
     heat: 2,
   },
 ]

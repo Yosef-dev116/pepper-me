@@ -13,7 +13,7 @@ export function Pre({ children }: { children?: React.ReactNode }) {
     <div className="code" data-lang={lang} data-primary={SHELL.has(lang) || undefined}>
       <div className="codebar">
         <span>{lang}</span>
-        <CopyButton text={text} event={EVENTS.copyCodeBlock} />
+        <CopyButton text={text} what={`${lang} code`} event={EVENTS.copyCodeBlock} />
       </div>
       <pre tabIndex={0}>{children}</pre>
     </div>

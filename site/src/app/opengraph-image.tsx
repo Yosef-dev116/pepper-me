@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { ImageResponse } from 'next/og'
 
 export const dynamic = 'force-static'
@@ -5,30 +7,55 @@ export const alt = 'Pepper Me: agents get the one-line task. Pepper Me gives the
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
+// The hero, as a share card: the user's line in ink, the echo in red, the install command in mono.
+const PAPER = '#fafaf7'
+const INK = '#0b0b0b'
+const RED = '#c93418'
+const CODE_FG = '#f2f0e8'
+
+const font = (file: string) => fs.readFileSync(path.join(process.cwd(), 'assets/og', file))
+
 export default function Image() {
   return new ImageResponse(
     (
       <div
         style={{
-          width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-          background: '#f8c928', padding: 56, border: '14px solid #17140f', color: '#17140f',
+          width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: PAPER, color: INK,
+          padding: '48px 64px 56px', fontFamily: 'Anton',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 44, fontWeight: 900, letterSpacing: 2 }}>
-          <div style={{ width: 36, height: 36, borderRadius: 18, background: '#d6322a', border: '5px solid #17140f' }} />
-          PEPPER
+        <div
+          style={{
+            display: 'flex', alignItems: 'center', gap: 14, fontSize: 36, lineHeight: 1, letterSpacing: 1,
+            paddingBottom: 22, borderBottom: `1px solid ${INK}`,
+          }}
+        >
+          <div style={{ width: 20, height: 20, borderRadius: 10, background: RED }} />
+          PEPPER ME
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', fontSize: 84, fontWeight: 900, lineHeight: 1, textTransform: 'uppercase' }}>
-          <span>Agents get the one-line task.</span>
-          <span style={{ background: '#17140f', color: '#f8c928', padding: '4px 14px', marginTop: 10, alignSelf: 'flex-start' }}>
-            Pepper Me gives them the kickoff.
-          </span>
+        <div style={{ display: 'flex', flexDirection: 'column', marginTop: 34 }}>
+          <div style={{ fontSize: 132, lineHeight: 0.88 }}>AGENTS GET THE</div>
+          <div style={{ fontSize: 132, lineHeight: 0.88 }}>ONE-LINE TASK.</div>
+          <div style={{ fontSize: 54, lineHeight: 0.98, color: RED, marginTop: 22 }}>
+            PEPPER ME GIVES THEM THE KICKOFF MEETING.
+          </div>
         </div>
-        <div style={{ fontSize: 30, background: '#fffbee', border: '5px solid #17140f', padding: '14px 22px', alignSelf: 'flex-start' }}>
+        <div
+          style={{
+            display: 'flex', marginTop: 'auto', alignSelf: 'flex-start', background: INK, color: CODE_FG,
+            fontFamily: 'JetBrains Mono', fontSize: 26, padding: '16px 24px',
+          }}
+        >
           npx skills add ron-myers/pepper-me
         </div>
       </div>
     ),
-    size,
+    {
+      ...size,
+      fonts: [
+        { name: 'Anton', data: font('Anton.ttf'), weight: 400, style: 'normal' },
+        { name: 'JetBrains Mono', data: font('JetBrainsMono.ttf'), weight: 500, style: 'normal' },
+      ],
+    },
   )
 }

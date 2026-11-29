@@ -8,6 +8,7 @@ export const EVENTS = {
   outboundAuthor: 'outbound: author',
   articleInstall: 'article: install',
   copyHeroInstall: 'copy: hero install',
+  copySkillInstall: 'copy: skill page install',
   copyCodeBlock: 'copy: code block',
   copyInstall: (tab: string) => `copy: install ${tab}`,
   copyBrief: (size: string) => `copy: brief (${size})`,

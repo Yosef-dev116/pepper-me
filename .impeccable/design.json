@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T03:12:10Z",
+  "generatedAt": "2026-11-29T00:00:00Z",
   "title": "Design System: Pepper Me",
   "extensions": {
     "colorMeta": {
@@ -124,154 +124,49 @@
           "#ffd8cc"
         ]
       },
-      "on-hot-red": {
-        "role": "primary",
-        "displayName": "On Hot Red",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "#404040",
-          "#737373",
-          "#a6a6a6",
-          "#d9d9d9",
-          "#ffffff",
-          "#ffffff",
-          "#ffffff",
-          "#ffffff"
-        ]
-      },
-      "focus-blue": {
+      "code-rule": {
         "role": "neutral",
-        "displayName": "Focus Blue",
-        "canonical": "#0b3d91",
+        "displayName": "Code Rule",
+        "canonical": "#3a3a3d",
         "tonalRamp": [
-          "#030f24",
-          "#051b41",
-          "#07285e",
-          "#09347b",
-          "#0b3d91",
-          "#6081b8",
-          "#9db1d3",
-          "#dae2ee"
+          "#141415",
+          "#1f1f21",
+          "#2c2c2f",
+          "#3a3a3d",
+          "#55555a",
+          "#737378",
+          "#9d9da1",
+          "#d2d2d4"
         ]
       },
-      "night-ink": {
+      "code-muted": {
         "role": "neutral",
-        "displayName": "Night Ink",
-        "canonical": "#f2f0e8",
+        "displayName": "Code Muted",
+        "canonical": "#b8b5aa",
         "tonalRamp": [
-          "#3c3c3a",
-          "#6d6c68",
-          "#9d9c97",
-          "#ceccc5",
-          "#f2f0e8",
-          "#f7f5f0",
-          "#faf9f6",
-          "#fdfdfc"
+          "#2e2d29",
+          "#4a4842",
+          "#6b685f",
+          "#8f8c81",
+          "#b8b5aa",
+          "#cbc9c0",
+          "#dedcd6",
+          "#f0efeb"
         ]
       },
-      "night-muted-ink": {
-        "role": "neutral",
-        "displayName": "Night Muted Ink",
-        "canonical": "#a9a69c",
-        "tonalRamp": [
-          "#2a2a27",
-          "#4c4b46",
-          "#6e6c65",
-          "#908d85",
-          "#a9a69c",
-          "#c7c5bf",
-          "#dddbd7",
-          "#f2f2f0"
-        ]
-      },
-      "night-hairline": {
-        "role": "neutral",
-        "displayName": "Night Hairline",
-        "canonical": "#2e2e31",
-        "tonalRamp": [
-          "#0c0c0c",
-          "#151516",
-          "#1e1e20",
-          "#27272a",
-          "#2e2e31",
-          "#777779",
-          "#ababad",
-          "#e0e0e0"
-        ]
-      },
-      "night-cell": {
-        "role": "neutral",
-        "displayName": "Night Cell",
-        "canonical": "#131315",
-        "tonalRamp": [
-          "#050505",
-          "#090909",
-          "#0c0c0e",
-          "#101012",
-          "#131315",
-          "#666667",
-          "#a1a1a1",
-          "#dcdcdc"
-        ]
-      },
-      "night-on-hot-red": {
-        "role": "primary",
-        "displayName": "Night On Hot Red",
-        "canonical": "#0b0b0c",
-        "tonalRamp": [
-          "#030303",
-          "#050505",
-          "#070708",
-          "#09090a",
-          "#0b0b0c",
-          "#606061",
-          "#9d9d9e",
-          "#dadadb"
-        ]
-      },
-      "night-focus-yellow": {
-        "role": "neutral",
-        "displayName": "Focus Yellow",
+      "code-focus-yellow": {
+        "role": "tertiary",
+        "displayName": "Code Focus Yellow",
         "canonical": "#ffd84a",
         "tonalRamp": [
-          "#403612",
-          "#736121",
-          "#a68c30",
-          "#d9b83f",
+          "#4a3c05",
+          "#77610a",
+          "#a8890f",
+          "#d9b21a",
           "#ffd84a",
-          "#ffe689",
-          "#ffefb7",
-          "#fff9e4"
-        ]
-      },
-      "code-ground": {
-        "role": "neutral",
-        "displayName": "Code Ground",
-        "canonical": "#0b0b0b",
-        "tonalRamp": [
-          "#030303",
-          "#050505",
-          "#070707",
-          "#090909",
-          "#0b0b0b",
-          "#606060",
-          "#9d9d9d",
-          "#dadada"
-        ]
-      },
-      "code-text": {
-        "role": "neutral",
-        "displayName": "Code Text",
-        "canonical": "#f2f0e8",
-        "tonalRamp": [
-          "#3c3c3a",
-          "#6d6c68",
-          "#9d9c97",
-          "#ceccc5",
-          "#f2f0e8",
-          "#f7f5f0",
-          "#faf9f6",
-          "#fdfdfc"
+          "#ffe27a",
+          "#ffecaa",
+          "#fff6d6"
         ]
       }
     },
@@ -302,12 +197,22 @@
       {
         "name": "ease-out-quint",
         "value": "cubic-bezier(0.22, 1, 0.36, 1)",
-        "purpose": "Panel hover fill, button lift, transcript beat rise."
+        "purpose": "Panel hover fill and the copy button's lift."
       },
       {
-        "name": "beat-reveal",
-        "value": "opacity 0.3s ease-out, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
-        "purpose": "Transcript lines arriving one at a time, 1.5s apart. Disabled under prefers-reduced-motion."
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Arrivals: the transcript's user line landing, chips rising, agent-cell fills."
+      },
+      {
+        "name": "user-line-land",
+        "value": "opacity 0.35s ease-out, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The user's Anton line lands from a 0.3em drop. Only while the transcript is playing."
+      },
+      {
+        "name": "agent-type-in",
+        "value": "clip-path var(--t) steps(var(--s), end) var(--d)",
+        "purpose": "Each agent line wipes in over a 2ch-per-step box sized to the text, 9ms a character, line after line. Leaving the playing state cancels it; reduced motion never hides a line."
       },
       {
         "name": "button-lift",
@@ -335,9 +240,9 @@
       "name": "Copy Button",
       "kind": "button",
       "refersTo": "button-copy",
-      "description": "The primary action: hot red, square, mono. Inverts to ink after copying.",
+      "description": "The primary action: hot red, square, mono. Inverts to ink after copying; reads 'Select and copy' on paper if the clipboard refuses.",
       "html": "<button class=\"ds-copy\" type=\"button\">Copy install</button>",
-      "css": ".ds-copy { font: 700 0.85rem/1 ui-monospace, monospace; cursor: pointer; background: #c93418; color: #fff; border: 1px solid #c93418; border-radius: 0; padding: 0.75rem 1.1rem; min-height: 2.75rem; transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1); } .ds-copy:hover { transform: translateY(-2px); } .ds-copy:active { transform: translateY(1px); } .ds-copy:focus-visible { outline: 3px solid #0b3d91; outline-offset: 3px; }"
+      "css": ".ds-copy { font: 700 0.85rem/1 ui-monospace, monospace; cursor: pointer; background: #c93418; color: #fff; border: 1px solid #c93418; border-radius: 0; padding: 0.75rem 1.1rem; min-height: 2.75rem; transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1); } .ds-copy:hover { transform: translateY(-2px); } .ds-copy:active { transform: translateY(1px); } .ds-copy:focus-visible { outline: 3px solid #0b3d91; outline-offset: 3px; } .ds-copy[data-state='done'] { background: #0b0b0b; color: #fafaf7; border-color: #0b0b0b; transform: none; } .ds-copy[data-state='failed'] { background: #fafaf7; color: #0b0b0b; border-color: #0b0b0b; transform: none; }"
     },
     {
       "name": "Replay Button",
@@ -367,20 +272,22 @@
       "name": "Code Block",
       "kind": "custom",
       "refersTo": "code-block",
-      "description": "The one inverted ink block, with a filename bar and a copy control.",
+      "description": "The one inverted ink block, with a filename bar and a copy control. Focus inside it is always yellow.",
       "html": "<div class=\"ds-code\"><div class=\"ds-bar\"><span>terminal</span></div><pre><code>/plugin install pepper-me</code></pre></div>",
-      "css": ".ds-code { border: 1px solid #0b0b0b; background: #0b0b0b; color: #f2f0e8; } .ds-bar { padding: 0.4rem 1rem; border-bottom: 1px solid #3a3a3d; font: 500 0.75rem/1 ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.08em; color: #b8b5aa; } .ds-code pre { margin: 0; padding: 1rem 1.15rem; overflow-x: auto; font: 0.875rem/1.7 ui-monospace, monospace; }"
+      "css": ".ds-code { border: 1px solid #0b0b0b; background: #0b0b0b; color: #f2f0e8; } .ds-bar { padding: 0.4rem 1rem; border-bottom: 1px solid #3a3a3d; font: 500 0.75rem/1 ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.08em; color: #b8b5aa; } .ds-code pre { margin: 0; padding: 1rem 1.15rem; overflow-x: auto; font: 0.875rem/1.7 ui-monospace, monospace; } .ds-code :focus-visible { outline: 3px solid #ffd84a; outline-offset: 3px; }"
     },
     {
-      "name": "Install Tabs",
+      "name": "Install Picker",
       "kind": "nav",
-      "description": "Underline tabs on an ink baseline; the selected tab carries a red underline.",
-      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Claude Code plugin</button><button role=\"tab\" aria-selected=\"false\">skills.sh</button><button role=\"tab\" aria-selected=\"false\">Manual</button></div>",
-      "css": ".ds-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid #0b0b0b; } .ds-tabs [role='tab'] { font: 600 0.88rem ui-monospace, monospace; background: none; color: #55524b; border: 0; border-bottom: 3px solid transparent; padding: 0.7rem 1rem; min-height: 2.75rem; margin-bottom: -1px; cursor: pointer; } .ds-tabs [role='tab']:hover { color: #0b0b0b; } .ds-tabs [role='tab'][aria-selected='true'] { color: #0b0b0b; border-bottom-color: #c93418; } .ds-tabs [role='tab']:focus-visible { outline: 3px solid #0b3d91; outline-offset: 3px; }"
+      "refersTo": "agent-cell",
+      "description": "Recommended method first, then 'Using another agent?' as a ruled grid of agent cells (a radiogroup). The selected cell inverts to ink. A square select under 40rem.",
+      "html": "<div class=\"ds-agents\" role=\"radiogroup\" aria-label=\"Your agent\"><button role=\"radio\" aria-checked=\"false\">Claude Code plugin</button><button role=\"radio\" aria-checked=\"true\">Gemini CLI</button><button role=\"radio\" aria-checked=\"false\">Codex</button><button role=\"radio\" aria-checked=\"false\">OpenCode</button></div>",
+      "css": ".ds-agents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #0b0b0b; border-left: 1px solid #0b0b0b; } .ds-agents [role='radio'] { position: relative; font: 600 0.85rem/1.25 ui-monospace, monospace; text-align: left; background: #fafaf7; color: #0b0b0b; border: 0; border-right: 1px solid #0b0b0b; border-bottom: 1px solid #0b0b0b; border-radius: 0; padding: 0.7rem 0.9rem; min-height: 2.75rem; cursor: pointer; transition: background-color 0.15s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s cubic-bezier(0.16, 1, 0.3, 1); } .ds-agents [role='radio']:hover { background: #f1f0ea; } .ds-agents [role='radio'][aria-checked='true'] { background: #0b0b0b; color: #fafaf7; } .ds-agents [role='radio']:focus-visible { z-index: 1; outline: 3px solid #0b3d91; outline-offset: 3px; }"
     },
     {
       "name": "Two Voices Exchange",
       "kind": "custom",
+      "refersTo": "chip",
       "description": "Signature: the user's line in giant Anton, the agent's reply small in mono, indented.",
       "html": "<div class=\"ds-exchange\"><p class=\"ds-you\">I need a pricing page for the new plan.</p><div class=\"ds-agent\"><p class=\"ds-who\">Agent</p><p>Here's what I think you want:</p></div></div>",
       "css": ".ds-exchange { display: grid; gap: 1.5rem; max-width: 40rem; } .ds-you { margin: 0; font: 400 3rem/0.95 Anton, 'Arial Narrow', sans-serif; text-transform: uppercase; color: #0b0b0b; } .ds-agent { margin-left: 3rem; font: 0.95rem/1.6 ui-monospace, monospace; color: #0b0b0b; } .ds-agent p { margin: 0 0 0.3rem; } .ds-who { font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: #c93418; }"
@@ -388,25 +295,10 @@
     {
       "name": "Heat Meter",
       "kind": "custom",
+      "refersTo": "chip",
       "description": "Three dots outlined in red, filled up to the level, with a mono label.",
       "html": "<span class=\"ds-heatwrap\"><span class=\"ds-heat\"><i data-on></i><i data-on></i><i></i></span><span class=\"ds-heatlabel\">default heat: medium</span></span>",
       "css": ".ds-heatwrap { display: inline-flex; align-items: center; gap: 0.5rem; } .ds-heat { display: inline-flex; gap: 0.3rem; } .ds-heat i { width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 1.5px solid #c93418; } .ds-heat i[data-on] { background: #c93418; } .ds-heatlabel { font: 500 0.82rem ui-monospace, monospace; color: #55524b; }"
-    },
-    {
-      "name": "Size Toggle",
-      "kind": "custom",
-      "refersTo": "size-toggle-selected",
-      "description": "A joined segmented radiogroup in one ink frame; the selected segment is ink with paper text.",
-      "html": "<div class=\"ds-sizes\" role=\"radiogroup\" aria-label=\"Brief size\"><button class=\"ds-size\" role=\"radio\" aria-checked=\"false\">line</button><button class=\"ds-size\" role=\"radio\" aria-checked=\"true\">card</button><button class=\"ds-size\" role=\"radio\" aria-checked=\"false\">page</button><button class=\"ds-size\" role=\"radio\" aria-checked=\"false\">full</button></div>",
-      "css": ".ds-sizes { display: flex; border: 1px solid #0b0b0b; width: fit-content; } .ds-size { font: 600 0.9rem ui-monospace, monospace; background: #fafaf7; color: #0b0b0b; border: 0; border-right: 1px solid #0b0b0b; padding: 0.55rem 1.2rem; min-height: 2.75rem; cursor: pointer; } .ds-size:last-child { border-right: 0; } .ds-size:hover { background: #f1f0ea; } .ds-size[aria-checked='true'] { background: #0b0b0b; color: #fafaf7; } .ds-size:focus-visible { outline: 3px solid #0b3d91; outline-offset: 3px; }"
-    },
-    {
-      "name": "Brief Sheet",
-      "kind": "card",
-      "refersTo": "sheet-card",
-      "description": "Signature: the rendered brief on a cell-filled sheet with an Anton title and Anton section heads.",
-      "html": "<div class=\"ds-sheet\"><h3>Brief: Pricing page</h3><dl><div><dt>Goal</dt><dd>Convert free users to Pro.</dd></div><div><dt>Audience</dt><dd>Existing free users.</dd></div></dl><h4>Constraints</h4><ul><li>Monthly pricing only at launch</li></ul></div>",
-      "css": ".ds-sheet { background: #f1f0ea; color: #0b0b0b; border: 1px solid #0b0b0b; padding: 1.5rem 1.4rem; max-width: 26rem; font: 1rem/1.55 system-ui, sans-serif; } .ds-sheet h3 { font: 400 1.8rem/1 Anton, 'Arial Narrow', sans-serif; text-transform: uppercase; margin: 0 0 1rem; } .ds-sheet dt { font-weight: 700; display: inline; margin-right: 0.35em; } .ds-sheet dt::after { content: ':'; } .ds-sheet dd { display: inline; margin: 0; } .ds-sheet h4 { font: 400 1.25rem Anton, 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.02em; margin: 1.1rem 0 0.25rem; } .ds-sheet ul { margin: 0; padding-left: 1.2rem; }"
     }
   ],
   "narrative": {

@@ -1,11 +1,33 @@
-export const metadata = {
+import { pageMeta } from '@/lib/meta'
+import { HeroInstall } from '@/components/HeroInstall'
+import { INSTALL } from '@/lib/site'
+import { EVENTS } from '@/lib/events'
+
+export const metadata = pageMeta({
   title: 'pepper-me',
-  description: 'Type pepper me. Your agent runs the kickoff meeting. By default, work starts only after you say yes.',
-}
+  description: 'Type pepper me followed by the thing you want done. Your agent runs the kickoff meeting. By default, work starts only after you say yes.',
+  path: '/skills/pepper-me',
+})
 
 # pepper-me
 
-> Type `pepper me`. Your agent runs the kickoff meeting. By default, work starts only after you say yes.
+> Type `pepper me` followed by the thing you want to have done. Your agent runs the kickoff meeting. By default, work starts only after you say yes. You can say it at the end of setting up a task too.
+
+**Lead with it:**
+
+```
+pepper me. Add a team invite flow.
+```
+
+**Or finish with it:**
+
+```
+The checkout test is flaky on CI. It fails about one run in five. pepper me
+```
+
+<HeroInstall text={INSTALL.skills} event={EVENTS.copySkillInstall} />
+
+Installs every skill for Claude Code, Codex, Cursor and other agents. [Other install options](/#install).
 
 ## The problem
 
@@ -23,14 +45,35 @@ A vague request gets a confident, plausible answer to the wrong question. You fi
 
 ## Usage
 
+Say `pepper me`, add any settings, then describe the task. Real situations and what to type:
+
+```
+# A feature request with no spec
+pepper me. Add a team invite flow.
+
+# A small fix. One round, no ceremony
+pepper me mild. The checkout test is flaky on CI.
+
+# Money or data at risk. Full session, pushes on every answer
+pepper me hot, relentless. Move billing from Stripe Checkout to Elements.
+
+# A plan you are about to commit to. Hunts for what could fail
+pepper me audit. Review our launch plan for Friday.
+
+# Something you will have to defend to others
+pepper me deep, exec, full. Draft the Q3 roadmap.
+
+# Pick up where yesterday left off (Claude Code only)
+pepper me sessions. Continue the onboarding rewrite.
+
+# Blunt wording, no softening
+pepper me candor. Is this migration worth doing?
+```
+
+Run it bare when you just want the default:
+
 ```
 pepper me
-pepper me mild
-pepper me hot, candor
-pepper me hot, relentless
-pepper me audit
-pepper me hot, skeptic, full
-pepper me sessions
 ```
 
 Arguments go in any order. All are optional.

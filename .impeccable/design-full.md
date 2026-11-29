@@ -20,10 +20,13 @@ colors:
   night-focus-yellow: "#ffd84a"
   code-ground: "#0b0b0b"
   code-text: "#f2f0e8"
+  code-rule: "#3a3a3d"
+  code-muted: "#b8b5aa"
+  code-focus-yellow: "#ffd84a"
 typography:
   display:
     fontFamily: "Anton, Arial Narrow, sans-serif"
-    fontSize: "clamp(3.6rem, 12.5vw, 10.5rem)"
+    fontSize: "clamp(3.35rem, 12.5vw, 10.5rem)"
     fontWeight: 400
     lineHeight: 0.88
     letterSpacing: "-0.005em"
@@ -103,6 +106,15 @@ components:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
     height: "2.75rem"
+  agent-cell:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "0.7rem 0.9rem"
+    height: "2.75rem"
+  agent-cell-selected:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
   sheet-card:
     backgroundColor: "{colors.cell}"
     textColor: "{colors.ink}"
@@ -142,8 +154,8 @@ A near-monochrome ink-and-paper palette with a single hot red. Neutrals are slig
 - **Muted Ink** (#55524b): secondary labels, notes, the user/agent speaker tag. Dark: #a9a69c.
 - **Hairline** (#cfcdc4): soft dividers (header bottom, table row lines, inline-code borders). Dark: #2e2e31.
 - **Cell** (#f1f0ea): hover fill for panels, the brief sheet card, inline-code ground, table header ground. Dark: #131315.
-- **Code Ground** (#0b0b0b) with **Code Text** (#f2f0e8): the one filled ink block; in dark mode the ground lifts to #131315.
-- **Focus Blue** (#0b3d91): 3px focus ring, offset 3px. Dark: **Focus Yellow** (#ffd84a).
+- **Code Ground** (#0b0b0b) with **Code Text** (#f2f0e8): the one filled ink block; in dark mode the ground lifts to #131315. Its bar uses **Code Rule** (#3a3a3d) and **Code Muted** (#b8b5aa) for the filename.
+- **Focus Blue** (#0b3d91): 3px focus ring, offset 3px. Dark: **Focus Yellow** (#ffd84a). Inside a code block the ring is always Focus Yellow, because blue on the ink ground is under 2:1.
 
 ### Named Rules
 **The One Red Rule.** Red marks the one thing to act on or notice in a region: the recommended answer, the primary action, the heat. Never use it for decoration, large fills, or more than one filled object per region.
@@ -159,7 +171,7 @@ A near-monochrome ink-and-paper palette with a single hot red. Neutrals are slig
 **Character:** A loud condensed poster face against a plain reading grotesque and a technical mono. Anton is the user shouting; mono is the agent speaking quietly; Hanken just lets the prose be read.
 
 ### Hierarchy
-- **Display** (Anton 400, clamp(3.6rem, 12.5vw, 10.5rem), 0.88): the hero's first sentence only. The second hero sentence drops to clamp(1.9rem, 5vw, 4rem) in Hot Red.
+- **Display** (Anton 400, clamp(3.35rem, 12.5vw, 10.5rem), 0.88): the hero's first sentence only. The second hero sentence drops to clamp(1.9rem, 5vw, 4rem) in Hot Red.
 - **Headline** (Anton 400, clamp(2.6rem, 6.5vw, 5rem), 0.95, max 18ch): every section h2. Doc h1 uses clamp(3.4rem, 9vw, 6.5rem).
 - **Title** (Anton 400, clamp(1.9rem, 2.8vw, 2.5rem), 1): panel and card h3. The user's transcript lines use clamp(2.2rem, 5.6vw, 4.4rem) at 0.95.
 - **Body** (Hanken 400, 1.0625rem, 1.6): prose; lede 1.15rem to 1.2rem; max 65ch. Panel text 1rem at 1.55, max 48ch.
@@ -172,7 +184,7 @@ A near-monochrome ink-and-paper palette with a single hot red. Neutrals are slig
 
 ## Layout
 
-A single column at max 80rem with 1.25rem side gutters, sections separated by 6rem of top padding (4.5rem under 40rem). The hero stacks two sentences of display type above a two-column foot (1.1fr / 1fr from 56rem) holding the lede and install on the left and the agent reply on the right. Card sections use a gap-less ruled grid: 2 columns for skills from 40rem, a 6-column grid with 3 plus 3 then 2 plus 2 plus 2 spans for steps, and a 12-column grid with 4 across then 3 across from 64rem for the "why" cards. The transcript is an offset conversation: user lines left at full width up to 58rem, agent lines indented clamp(0, 8vw, 7rem) at max 40rem, and flush left under 40rem. Docs pages run at 52rem with a 65ch prose measure. Code and tables scroll horizontally inside their own frames; the page never does. Spacing is rem-based with no formal scale: 0.5 to 1.25rem inside components, 2.5rem to 3.5rem between blocks, 6rem between sections.
+A single column at max 80rem with 1.25rem side gutters, sections separated by 6rem of top padding (4.5rem under 40rem). The hero stacks two sentences of display type above a two-column foot (1.1fr / 1fr from 56rem) holding the lede and install on the left and the agent reply on the right. Card sections use a gap-less ruled grid: 2 columns for skills from 40rem, a 6-column grid with 3 plus 3 then 2 plus 2 plus 2 spans for steps, and a 12-column grid with 4 across then 3 across from 64rem for the "why" cards. The transcript is an offset conversation: user lines left at full width up to 58rem, agent lines indented clamp(0, 8vw, 7rem) at max 40rem, and flush left under 40rem. Docs pages keep the 80rem container's left edge (never centred), with content capped at 52rem and a 65ch prose measure. The home page ends on the install section and a closing Anton line, "Then type pepper me." Code and tables scroll horizontally inside their own frames; the page never does. Spacing is rem-based with no formal scale: 0.5 to 1.25rem inside components, 2.5rem to 3.5rem between blocks, 6rem between sections.
 
 ## Elevation & Depth
 
@@ -189,13 +201,13 @@ Square. Every box, button, chip, code block and table has 0 radius and a 1px ink
 
 ### Buttons
 - **Shape:** square (0), minimum height 2.75rem (2.25rem inside code bars).
-- **Copy (primary):** Hot Red fill, white text, 1px red border, mono 700 at 0.85rem, padding 0.75rem 1.1rem. Hover lifts 2px (translateY(-2px), 0.12s); active drops 1px. After copying it inverts to Ink fill with Paper text for 2s and announces "Copied to clipboard" through a polite live region.
+- **Copy (primary):** Hot Red fill, white text, 1px red border, mono 700 at 0.85rem, padding 0.75rem 1.1rem. Hover lifts 2px (translateY(-2px), 0.12s); active drops 1px. After copying it inverts to Ink fill with Paper text for 2s and announces "Copied to clipboard" through a polite live region. If the clipboard refuses, it reads "Select and copy" on a Paper fill for 4s and announces the fallback. Each copy button carries a screen-reader-only object ("install command", "brief markdown").
 - **Replay (secondary):** Paper fill, Ink text, 1px ink border; hover inverts to Ink fill.
 - **Size toggle:** a joined segmented radiogroup in one ink frame; the selected segment is Ink fill with Paper text, hover is Cell.
-- **Tabs:** underline tabs on a 1px ink baseline; selected tab has Ink text and a 3px Hot Red underline, unselected is Muted Ink.
+- **Install picker:** the recommended method first (Anton name, a Hot Red mono "Recommended" label, its code block), then "Using another agent?" as a 4-column ruled grid of agent cells, a radiogroup with arrow-key roving focus. The selected cell is Ink fill with Paper text. Under 40rem the grid becomes a square native select. Nothing is preselected; the empty state points to the README.
 
 ### Panels (cards)
-- **Anatomy:** one for every card on the site: Anton title, one-line summary, optional meta row, optional mono action with a trailing arrow. Padding 1.25rem, ruled cell, Paper fill, hover and focus-within to Cell.
+- **Anatomy:** one for every card on the site: optional mono tab label (Hot Red when the panel's tone is `accent`), Anton title, one-line summary, optional meta row, optional mono action with a trailing arrow at least 2.75rem tall. Padding 1.25rem, ruled cell, Paper fill, hover and focus-within to Cell.
 - **Step numerals:** on "steps" panels the lead is a Hot Red Anton numeral (clamp(2.4rem, 4vw, 3.4rem)), which is a real ordinal, not a label.
 
 ### Chips
@@ -205,10 +217,10 @@ Square. Every box, button, chip, code block and table has 0 radius and a 1px ink
 - The one inverted block: Code Ground with Code Text, 1px ink frame, a bar with a mono uppercase 0.75rem filename and a copy button, then a horizontally scrolling pre (0.875rem, 1.7). The pre is keyboard focusable. Under 40rem the hero and install pre wrap instead of scrolling.
 
 ### Navigation
-- Header: Anton uppercase wordmark with a Hot Red dot, and mono 500 0.82rem links, underlined on hover; a hairline bottom rule. Wraps on narrow widths. A skip link slides in on focus. The footer opens with a full-weight ink rule and an oversized Anton wordmark (clamp(3rem, 12vw, 8rem)).
+- Header: Anton uppercase wordmark with a Hot Red dot, and mono 500 0.82rem links (Skills, Install, Desktop apps, Changelog, GitHub), underlined on hover; the current section carries a 2px Hot Red underline. Every link is at least 2.75rem tall. A hairline bottom rule. Wraps on narrow widths. A skip link slides in on focus. The footer opens with a full-weight ink rule and an oversized Anton wordmark (clamp(3rem, 12vw, 8rem)).
 
 ### Transcript (signature)
-- Beats are revealed one at a time (opacity and 10px rise, 0.3s to 0.35s), staggered 1.5s, triggered when 35% in view; with reduced motion, or no JS, the full transcript is shown and the Replay button is hidden. The user line is huge Anton; the agent reply is small mono under an indented Hot Red speaker tag.
+- The site's one authored motion. The user's line lands (opacity 0.35s, 0.3em rise over 0.6s, cubic-bezier(0.16, 1, 0.3, 1)); each agent line then types in with a stepped clip-path wipe sized to the text (9ms a character, two characters a step), line after line, before its note and chips fade up. Beats are paced by their typed length, about 6.3s in all. It arms only while the transcript is still below the fold, so visible text never disappears, and starts when 30% is in view. "Show it all" ends it at once; Replay appears once everything has settled. With reduced motion, or no JS, the full transcript is shown and neither button renders. The user line is huge Anton; the agent reply is small mono under an indented Hot Red speaker tag.
 
 ### Brief sheet (signature)
 - A two-up: a Cell-filled rendered sheet (Anton title, bold inline terms, Anton h4 section heads) beside a code block of the raw markdown. Empty sections are dimmed to Muted Ink.
