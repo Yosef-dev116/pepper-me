@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { type Article, AUTHOR, DISCLOSURE, formatDate, getArticle, getArticles, lastUpdated } from '@/lib/articles'
+import { EVENTS } from '@/lib/events'
 import { SITE_URL } from '@/lib/site'
 
 // One optional catch-all serves /articles (no slug) and /articles/<slug>. With
@@ -89,30 +90,82 @@ function jsonLd(article: Article) {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
 }
 
+function Dates({ article }: { article: Article }) {
+  const updated = lastUpdated(article)
+  return (
+    <>
+      <span>
+        <time dateTime={article.date}>{formatDate(article.date)}</time>
+      </span>
+      {updated !== article.date && (
+        <span>
+          Updated <time dateTime={updated}>{formatDate(updated)}</time>
+        </span>
+      )}
+    </>
+  )
+}
+
+function ArticleCards({ articles, level }: { articles: Article[]; level: 'h2' | 'h3' }) {
+  const H = level
+  return (
+    <ul className="grid articles">
+      {articles.map((a) => (
+        <li key={a.slug} className="panel">
+          <H>
+            <Link href={`/articles/${a.slug}`}>{a.title}</Link>
+          </H>
+          <p>{a.description}</p>
+          <p className="meta fine">
+            <Dates article={a} />
+          </p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function Index() {
   const articles = getArticles()
   return (
-    <div className="page doc">
+    <div className="page doc articles-index">
       <h1>Articles</h1>
       <p className="lede">How to give AI agents the context they need to do their best work.</p>
       {articles.length === 0 ? (
         <p className="fine">The first articles are on the way.</p>
       ) : (
-        <ul className="grid articles">
-          {articles.map((a) => (
-            <li key={a.slug} className="panel">
-              <h2>
-                <Link href={`/articles/${a.slug}`}>{a.title}</Link>
-              </h2>
-              <p>{a.description}</p>
-              <p className="meta fine">
-                <time dateTime={lastUpdated(a)}>{formatDate(lastUpdated(a))}</time>
-              </p>
-            </li>
-          ))}
-        </ul>
+        <>
+          <ArticleCards articles={articles} level="h2" />
+          <p className="fine feed">
+            <a href="/articles/rss.xml">RSS feed</a>
+          </p>
+        </>
       )}
     </div>
+  )
+}
+
+function ArticleEnd({ current }: { current: Article }) {
+  const more = getArticles()
+    .filter((a) => a.slug !== current.slug)
+    .slice(0, 2)
+  return (
+    <footer className="article-end">
+      <p className="disclosure fine">{DISCLOSURE}</p>
+      <nav className="next" aria-label="Next steps">
+        <a className="go" href="/#install" data-track={EVENTS.articleInstall}>
+          Install Pepper Me
+        </a>
+        <Link href="/skills/pepper-me">How pepper-me works</Link>
+        <Link href="/articles">All articles</Link>
+      </nav>
+      {more.length > 0 && (
+        <section aria-labelledby="h-more">
+          <h2 id="h-more">More articles</h2>
+          <ArticleCards articles={more} level="h3" />
+        </section>
+      )}
+    </footer>
   )
 }
 
@@ -143,7 +196,7 @@ export default async function ArticlesPage({ params }: Props) {
       <div className="prose">
         <Body />
       </div>
-      <p className="disclosure fine">{DISCLOSURE}</p>
+      <ArticleEnd current={article} />
     </article>
   )
 }

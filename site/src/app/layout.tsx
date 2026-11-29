@@ -3,6 +3,7 @@ import { Anton, Hanken_Grotesk, JetBrains_Mono } from 'next/font/google'
 import Link from 'next/link'
 import Script from 'next/script'
 import { LinkTracker } from '@/components/LinkTracker'
+import { NavLink } from '@/components/NavLink'
 import { getArticles } from '@/lib/articles'
 import { EVENTS } from '@/lib/events'
 import { getVersion, REPO_URL, SITE_URL } from '@/lib/site'
@@ -61,11 +62,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Pepper Me
           </Link>
           <nav aria-label="Main">
-            <Link href="/#skills">Skills</Link>
-            <Link href="/skills/pepper-me">pepper-me</Link>
-            <Link href="/skills/pepper-me-init">pepper-me-init</Link>
-            {hasArticles && <Link href="/articles">Articles</Link>}
-            <Link href="/changelog">Changelog</Link>
+            <NavLink href="/#skills">Skills</NavLink>
+            <NavLink href="/skills/pepper-me">pepper-me</NavLink>
+            <NavLink href="/skills/pepper-me-init">pepper-me-init</NavLink>
+            {hasArticles && <NavLink href="/articles">Articles</NavLink>}
+            <NavLink href="/changelog">Changelog</NavLink>
             <a href={REPO_URL} data-track={EVENTS.githubHeader}>
               GitHub
             </a>
