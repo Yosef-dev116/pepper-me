@@ -276,3 +276,22 @@ h2 + .grid, h2 + .narration { margin-top: 1.75rem; }
 
 .fix { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
 .fix-line { margin: 0 0 0.75rem; font: 400 clamp(2.4rem, 6vw, 4.5rem)/0.95 var(--font-d); text-transform: uppercase; color: var(--accent); }
+
+/* ---------- desktop install ---------- */
+.lead { padding-top: 4rem; }
+.lead h1 { font-size: clamp(3.4rem, 9vw, 6.5rem); line-height: 0.9; margin: 0 0 1.5rem; max-width: 14ch; }
+.lede.after { margin: 1.75rem 0 0; }
+.lede code { overflow-wrap: anywhere; }
+.dl { display: inline-flex; align-items: center; margin-top: auto; padding: 0.75rem 1.1rem; min-height: 2.75rem; font: 700 0.85rem/1 var(--font-m); border: 1px solid var(--fg); color: var(--fg); background: transparent; text-decoration: none; align-self: flex-start; transition: background-color 0.12s, color 0.12s; }
+.dl:hover { background: var(--fg); color: var(--bg); }
+.dl.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.dl.primary:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.howto { margin: 0 0 1rem; padding-left: 1.25rem; display: grid; gap: 0.6rem; font-size: 1rem; line-height: 1.55; }
+.howto code, .fine code, .panel .source code { overflow-wrap: anywhere; }
+.panel .fine { font-family: var(--font-b); font-size: 0.9rem; color: var(--muted); margin: 0 0 0.75rem; max-width: 56ch; }
+.panel .source { margin: auto 0 0; padding-top: 0.5rem; font: 600 0.85rem var(--font-m); }
+.panel .fine + .source, .panel .source + .fine { margin-top: 0; }
+@media (min-width: 40rem) {
+  .downloads { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

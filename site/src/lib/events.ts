@@ -12,5 +12,6 @@ export const EVENTS = {
   copyBrief: (size: string) => `copy: brief (${size})`,
   installTab: (tab: string) => `install tab: ${tab}`,
   briefSize: (size: string) => `brief size: ${size}`,
+  download: (skill: string) => `download: ${skill}.zip`,
   outbound: (host: string) => `outbound: ${host}`,
 } as const

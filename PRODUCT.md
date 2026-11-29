@@ -7,7 +7,7 @@
 web
 
 ## Stack
-Next.js (App Router, TypeScript, static export where possible), Tailwind or CSS modules, MDX for skill pages, `next/font`. Deploy to Vercel. Lives in `site/` in this repo. Analytics: Fathom only, loaded only when `NEXT_PUBLIC_FATHOM_SITE_ID` is set, with custom events on copy, install tabs, brief switcher and link clicks. No other trackers. Desktop app install steps live at `/install/desktop` (Claude Desktop, ChatGPT desktop app, Cursor, Windsurf), written from each app's docs. Install tabs: Claude Code plugin (default), Gemini CLI, GitHub Copilot CLI, Codex, Cursor, Antigravity, Devin CLI, Factory Droid, Grok Build CLI, Kimi Code, OpenCode, Pi, Qwen Code, Hermes Agent, Muse Code, skills.sh, Manual.
+Next.js (App Router, TypeScript, static export where possible), Tailwind or CSS modules, MDX for skill pages, `next/font`. Deploy to Vercel. Lives in `site/` in this repo. Analytics: Fathom only, loaded only when `NEXT_PUBLIC_FATHOM_SITE_ID` is set, with custom events on copy, install tabs, brief switcher and link clicks. No other trackers. Desktop app install steps live at `/install/desktop` (Claude Desktop, ChatGPT desktop app, Cursor, Windsurf), written from each app's docs, with per-skill ZIP downloads at `/downloads/<skill>.zip` built from `skills/` by `site/scripts/build-skill-zips.mjs` on dev and build. Install tabs: Claude Code plugin (default), Gemini CLI, GitHub Copilot CLI, Codex, Cursor, Antigravity, Devin CLI, Factory Droid, Grok Build CLI, Kimi Code, OpenCode, Pi, Qwen Code, Hermes Agent, Muse Code, skills.sh, Manual.
 
 ## Users
 - Developers starting a task with vague intent.

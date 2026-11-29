@@ -58,10 +58,10 @@ Step-by-step install for Claude Desktop, the ChatGPT desktop app, Cursor and Win
 
 | App | How |
 |---|---|
-| Claude Desktop | Zip a skill folder, then **Customize > Skills > + > Create skill > Upload a skill**. Needs code execution on. |
+| Claude Desktop | Download `pepper-me.zip` from the install page, then **Customize > Skills > + > Create skill > Upload a skill**. Needs code execution on. |
 | ChatGPT desktop app | **Plugins > Plugin Directory > Skills > Add > Upload from your computer**. Business, Enterprise, Healthcare and Edu workspaces only. |
 | Cursor | `npx skills add ron-myers/pepper-me`, then check **Customize > Skills**. |
-| Windsurf | Copy a skill folder into `~/.agents/skills/` or `.agents/skills/`. |
+| Windsurf | Unzip it, or copy a skill folder into `~/.agents/skills/` or `.agents/skills/`. |
 
 Other-session lookup reads Claude Code transcripts, so it only works in Claude Code. On other agents set `other_sessions.enabled` to `false`. That also keeps the `deep` and `audit` presets from trying the lookup. More agents are tracked in the issues.
 
