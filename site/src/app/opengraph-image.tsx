@@ -25,7 +25,7 @@ export default function Image() {
           </span>
         </div>
         <div style={{ fontSize: 30, background: '#fffbee', border: '5px solid #17140f', padding: '14px 22px', alignSelf: 'flex-start' }}>
-          /plugin install pepper-me@pepper-me
+          npx skills add ron-myers/pepper-me
         </div>
       </div>
     ),

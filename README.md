@@ -16,17 +16,17 @@ Agents get the one-line ticket. They're capable, but they can only work with the
 
 ## Install
 
+**skills.sh** (one command, installs every skill in the repo for Claude Code, Codex, Cursor and other agents)
+
+```
+npx skills add ron-myers/pepper-me
+```
+
 **Claude Code plugin** (installs every skill in the repo)
 
 ```
 /plugin marketplace add ron-myers/pepper-me
 /plugin install pepper-me@pepper-me
-```
-
-**skills.sh**
-
-```
-npx skills add ron-myers/pepper-me
 ```
 
 **Manual:** copy any folder from `skills/` into `~/.claude/skills/`.

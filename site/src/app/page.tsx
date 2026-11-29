@@ -25,7 +25,7 @@ export default function Home() {
               Skills that give your agent the context it needs to do its best work. Install once, then type{' '}
               <code>pepper me</code>.
             </p>
-            <HeroInstall text={INSTALL.plugin} />
+            <HeroInstall text={INSTALL.skills} />
             <p className="alt">
               <a href={REPO_URL} data-track={EVENTS.githubHero}>
                 See it on GitHub

@@ -5,7 +5,8 @@ import { EVENTS } from '@/lib/events'
 import { track } from '@/lib/track'
 
 const TABS = [
-  { id: 'plugin', label: 'Claude Code plugin', note: 'Installs every skill in the repo.' },
+  { id: 'skills', label: 'skills.sh', note: 'One command. Installs every skill in the repo for Claude Code, Codex, Cursor and other agents.' },
+  { id: 'plugin', label: 'Claude Code plugin', note: 'Two commands inside Claude Code. Installs every skill in the repo.' },
   { id: 'gemini', label: 'Gemini CLI', note: 'Tool notes: skills/*/references/gemini-tools.md.' },
   { id: 'copilot', label: 'GitHub Copilot CLI', note: 'Tool notes: skills/*/references/copilot-tools.md.' },
   { id: 'codex', label: 'Codex', note: 'Or copy a folder from skills/ into ~/.agents/skills/. Tool notes: skills/*/references/codex-tools.md.' },
@@ -20,12 +21,11 @@ const TABS = [
   { id: 'qwen', label: 'Qwen Code', note: 'Tool notes: skills/*/references/qwen-tools.md.' },
   { id: 'hermes', label: 'Hermes Agent', note: 'Tool notes: skills/*/references/hermes-tools.md.' },
   { id: 'muse', label: 'Muse Code', note: 'Tool notes: skills/*/references/muse-tools.md.' },
-  { id: 'skills', label: 'skills.sh', note: 'Uses the skills.sh CLI.' },
   { id: 'manual', label: 'Manual', note: 'Copy any folder from skills/ into ~/.claude/skills/ for Claude Code, or ~/.agents/skills/ for Codex.' },
 ] as const
 
 export function InstallTabs({ commands }: { commands: Record<(typeof TABS)[number]['id'], string> }) {
-  const [active, setActive] = useState<(typeof TABS)[number]['id']>('plugin')
+  const [active, setActive] = useState<(typeof TABS)[number]['id']>('skills')
   const base = useId()
   const refs = useRef<(HTMLButtonElement | null)[]>([])
 

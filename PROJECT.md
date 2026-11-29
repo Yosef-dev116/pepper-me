@@ -30,7 +30,7 @@ The skills are Markdown and JSON only. They have no build, test or lint commands
 
 - Skills: `skills/pepper-me/SKILL.md`, `skills/pepper-me-init/SKILL.md` (each with a `config.example.json`), and `skills/pepper-me-feedback/SKILL.md`
 - Packaging: Claude Code plugin (`.claude-plugin/plugin.json`, `marketplace.json`), plus `.codex-plugin/`, `.cursor-plugin/`, `gemini-extension.json` and `GEMINI.md`. The current version is in `.claude-plugin/plugin.json`. `scripts/bump-version.sh` bumps every file in `.version-bump.json` (needs `jq`).
-- Install paths: Claude Code plugin (primary), skills.sh (`npx skills add ron-myers/pepper-me`), Gemini CLI extension, Copilot CLI marketplace. See README "Other agents".
+- Install paths: skills.sh (`npx skills add ron-myers/pepper-me`, primary on the site), Claude Code plugin, Gemini CLI extension, Copilot CLI marketplace. See README "Other agents".
 - Site: Next.js 16 App Router, TypeScript, MDX, static export. Serves `llms.txt`.
 - Site deploy: Vercel Git integration deploys on merge to `stable`. `NEXT_PUBLIC_FATHOM_SITE_ID` is set in Vercel. Fathom loads only when it is set.
 - Default branch and ship target: `stable` (`.candid/config.json`)
@@ -74,7 +74,7 @@ The skills are Markdown and JSON only. They have no build, test or lint commands
 | 3 | 2026-11-27 | Release versioning | Bump plugin.json, marketplace.json, CHANGELOG together | asked |
 | 4 | 2026-11-27 | Verification | Manual session run | asked, CONTRIBUTING.md |
 | 5 | 2026-11-27 | Agent habits | Conventional commits, branch + PR to `stable`, ask before skill behavior changes, proceed on docs/typos | asked |
-| 6 | 2026-11-27 | Install paths | Claude Code plugin primary, skills.sh supported (changed from #2) | asked |
+| 6 | 2026-11-27 | Install paths | skills.sh primary, Claude Code plugin supported (changed 2026-11-28 per #65) | asked |
 | 7 | 2026-11-27 | Site analytics | Fathom stays. PRODUCT.md is out of date | asked, conflict |
 | 8 | 2026-11-27 | CONTRIBUTING.md scope | Out of date. Logged as a fix | asked |
 | 9 | 2026-11-27 | Site deploy | Vercel, auto on merge to `stable` | asked, PRODUCT.md |
