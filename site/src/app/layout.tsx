@@ -93,6 +93,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </li>
               )}
               <li>
+                <Link href="/install/desktop">Desktop apps</Link>
+              </li>
+              <li>
                 <Link href="/changelog">Changelog</Link>
               </li>
               <li>

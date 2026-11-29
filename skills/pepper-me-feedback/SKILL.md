@@ -46,7 +46,7 @@ Build the draft for the chosen route. Do not write or send anything yet.
   - "Too shallow": raise `default_heat` one step (`mild`, `medium`, `hot`).
   - Any other request: pick the key in `references/settings.md` that matches it and say which one in a line.
 - Pick the file:
-  - Feedback about this project, repo or team: `.pepper/config.json`.
+  - Feedback about this project, repo or team: `.pepper-me/config.json`.
   - Feedback about the user in general: `~/.pepper-me/config.json`.
   - If unclear, suggest the project file and let the user switch.
 - If the file exists but is not valid JSON, do not write it. Say so in one line and offer the GitHub issue route.

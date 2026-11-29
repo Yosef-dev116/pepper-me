@@ -48,14 +48,14 @@ Resolve every setting once. There are two cases, each listed lowest to highest.
 1. defaults
 2. the preset
 3. keys in `~/.pepper-me/config.json`
-4. keys in `.pepper/config.json`
+4. keys in `.pepper-me/config.json`
 5. arguments typed after the trigger
 
 **The preset comes from an argument** (it replaces any `preset` key):
 
 1. defaults
 2. keys in `~/.pepper-me/config.json`
-3. keys in `.pepper/config.json`
+3. keys in `.pepper-me/config.json`
 4. the preset
 5. other arguments typed after the trigger, such as `gentle`
 

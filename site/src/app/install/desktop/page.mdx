@@ -1,0 +1,76 @@
+export const metadata = {
+  title: 'Install in desktop apps',
+  description: 'How to add Pepper Me to Claude Desktop, the ChatGPT desktop app, Cursor and Windsurf, with what each app’s docs say.',
+}
+
+# Install in desktop apps
+
+> Pepper Me is a set of skills. This page covers desktop apps that can load a skill folder. For terminal agents, see [Install](/#install).
+
+Each skill is a folder with a `SKILL.md` file. The steps below were written from each app's current docs, linked in each section. These are install steps only. We have not run the skills in each app. If a label differs in your version, follow the linked doc.
+
+## Get the skill folders
+
+You need the `skills/pepper-me` folder. Add `skills/pepper-me-init` if you want `pepper me init` too.
+
+1. Open [the repo](https://github.com/ron-myers/pepper-me). Choose **Code**, then **Download ZIP**.
+2. Unzip it. The skill folders are inside `skills/`.
+
+If you use git, `git clone https://github.com/ron-myers/pepper-me.git` gives you the same folders.
+
+## Claude Desktop
+
+Claude takes a skill as a ZIP file that contains the skill folder. The folder name must match the skill name (`pepper-me`), or the upload fails.
+
+1. Turn on code execution. In **Settings > Capabilities**, enable **Code execution and file creation** (shown as **Create and edit files** in newer layouts). Skills need it.
+2. Make a ZIP of the `pepper-me` folder itself, not of its contents. From a terminal, `cd` into the `skills` folder of what you unzipped or cloned (the outer folder name varies), then run `zip -r pepper-me.zip pepper-me`. In Finder or Explorer, right-click the `pepper-me` folder and compress it.
+3. Go to **Customize > Skills**. Click **+**, then **+ Create skill**, then **Upload a skill**. Choose the ZIP.
+4. Check that the skill is toggled on. Start a chat and type `pepper me`.
+
+Repeat steps 2 and 3 for `pepper-me-init`.
+
+Skills are available on Free, Pro, Max, Ultra, Team and Enterprise plans. On Team and Enterprise, an owner can turn off user-created skills, which blocks the upload. Source: [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills).
+
+## ChatGPT desktop app
+
+ChatGPT can load skills, but only for some plans and workspaces.
+
+1. In the sidebar, select **Plugins**. In the **Plugin Directory**, open the **Skills** tab.
+2. Select **Add**, then **Upload from your computer**. Choose the skill.
+3. ChatGPT scans the upload before it becomes available. Wait for the scan to finish.
+
+What the docs say, and what they don't:
+
+- Skills are for eligible ChatGPT Business, Enterprise, Healthcare and Edu users, subject to workspace settings. An admin controls whether members can upload skills. Free and Plus are not mentioned.
+- The page doesn't say whether to upload a ZIP or a folder. It also gives no separate steps for the desktop app. Follow the doc below for the file format.
+
+Source: [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
+
+## Cursor
+
+Cursor reads skill folders from disk, so there is nothing to upload.
+
+1. Open a terminal and run `npx skills add ron-myers/pepper-me`. Or copy `skills/pepper-me` into `~/.cursor/skills/` or `~/.agents/skills/` for all projects, or into `.cursor/skills/` inside one project.
+2. Restart Cursor. Open **Customize** in the sidebar, then **Skills**, and check that `pepper-me` is listed.
+3. In Agent chat, type `pepper me`.
+
+Cursor's docs don't install a bare skill from a GitHub URL. Source: [Cursor skills](https://cursor.com/docs/skills). Tool notes: `skills/*/references/cursor-tools.md`.
+
+## Windsurf
+
+Windsurf also reads skill folders from disk. Its docs describe no menu to install one.
+
+1. Copy `skills/pepper-me` into `~/.agents/skills/` for all projects, or into `.agents/skills/` inside one project. Windsurf reads both. Its own folders are `~/.config/devin/skills/` and `.devin/skills/`.
+2. Open **Customize** in the agent sidebar and check the **Skills** tab for `pepper-me`.
+3. Type `pepper me`, or `/pepper-me`.
+
+Source: [Cascade skills](https://docs.windsurf.com/windsurf/cascade/skills), which now redirects to the Devin docs.
+
+## What to expect
+
+- `pepper me` shows the brief in chat. By default it also saves it to `.pepper-me/brief.md` when the folder is writable. It reads `PROJECT.md` when researching. A project folder, as in Cursor or Windsurf, gives it somewhere to save.
+- Looking up other sessions reads Claude Code transcripts, so it works only in Claude Code. The `deep` and `audit` presets try it. Set `other_sessions.enabled` to `false` to stop that.
+
+---
+
+[Install in terminal agents](/#install) · [Source](https://github.com/ron-myers/pepper-me) · [Changelog](/changelog)

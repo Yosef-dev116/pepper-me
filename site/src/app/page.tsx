@@ -25,13 +25,15 @@ export default function Home() {
               Skills that give your agent the context it needs to do its best work. Install once, then type{' '}
               <code>pepper me</code>.
             </p>
-            <HeroInstall text={INSTALL.plugin} />
+            <HeroInstall text={INSTALL.skills} />
             <p className="alt">
               <a href={REPO_URL} data-track={EVENTS.githubHero}>
                 See it on GitHub
               </a>
               {' · '}
               <Link href="/#install">Other agents</Link>
+              {' · '}
+              <Link href="/install/desktop">Desktop apps</Link>
             </p>
           </div>
           <ChatWindow />
@@ -123,7 +125,7 @@ export default function Home() {
       <section className="page" aria-labelledby="h-brief">
         <h2 id="h-brief">The brief you approve</h2>
         <p className="lede">
-          Saved to <code>.pepper/brief.md</code>. YAML frontmatter, versioned, with empty sections dropped. Work begins only
+          Saved to <code>.pepper-me/brief.md</code>. YAML frontmatter, versioned, with empty sections dropped. Work begins only
           after you say yes.
         </p>
         <BriefSwitch />
@@ -132,10 +134,13 @@ export default function Home() {
       {/* 8. Install */}
       <section className="page" id="install" aria-labelledby="h-install">
         <h2 id="h-install">Install</h2>
-        <p className="lede">Pick the agent you use. Not sure? Start with Claude Code, the first tab.</p>
+        <p className="lede">Pick the agent you use. Not sure? Start with skills.sh, the first tab: one command for Claude Code, Codex, Cursor and other agents.</p>
         <InstallTabs commands={INSTALL} />
         <p className="lede">
           Then type <code>pepper me</code>. Works in Claude Code, Gemini CLI, GitHub Copilot CLI, Codex, Cursor, Antigravity, Devin CLI, Factory Droid, Grok Build CLI, Kimi Code, OpenCode, Pi, Qwen Code, Hermes Agent and Muse Code. <Link href="/skills/pepper-me">Usage and options</Link>.
+        </p>
+        <p className="lede">
+          Using a desktop app? See <Link href="/install/desktop">install steps for Claude Desktop, ChatGPT, Cursor and Windsurf</Link>.
         </p>
       </section>
 
@@ -164,7 +169,7 @@ export default function Home() {
             as="li"
             tab="Per person"
             title="Set your defaults"
-            summary="Pick your default heat, rigor, tone and brief size, or a preset, in ~/.pepper-me/config.json. A .pepper/config.json in a project overrides it for that project."
+            summary="Pick your default heat, rigor, tone and brief size, or a preset, in ~/.pepper-me/config.json. A .pepper-me/config.json in a project overrides it for that project."
             extra={
               <p className="meta">
                 <code>~/.pepper-me/config.json</code>

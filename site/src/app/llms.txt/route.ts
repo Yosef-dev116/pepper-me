@@ -21,6 +21,12 @@ Pepper Me is a set of agent skills. It works in Claude Code, Gemini CLI, GitHub 
 
 ## Install
 
+skills.sh (Claude Code, Codex, Cursor and other agents):
+
+\`\`\`
+npx skills add ron-myers/pepper-me
+\`\`\`
+
 Claude Code plugin:
 
 \`\`\`
@@ -106,18 +112,15 @@ muse plugins install ./
 muse plugins approve pepper-me
 \`\`\`
 
-Codex and Cursor (skills.sh):
-
-\`\`\`
-npx skills add ron-myers/pepper-me
-\`\`\`
-
 Manual: copy a folder from \`skills/\` into \`~/.claude/skills/\` (Claude Code) or \`~/.agents/skills/\` (Codex).
 
 Each agent has a tool-mapping note in \`skills/*/references/<agent>-tools.md\`. Other-session lookup reads Claude Code transcripts, so it works only in Claude Code.
 
+Desktop apps (Claude Desktop, ChatGPT desktop app, Cursor, Windsurf): [step-by-step install](${SITE_URL}/install/desktop).
+
 ${articleList}## Links
 
+- [Install in desktop apps](${SITE_URL}/install/desktop)
 - [Changelog](${SITE_URL}/changelog)
 - [Source and README](${REPO_URL})
 - [Skill source: pepper-me](${REPO_URL}/blob/stable/skills/pepper-me/SKILL.md)

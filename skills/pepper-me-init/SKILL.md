@@ -15,7 +15,8 @@ Pepper Me init records what is true and what is unknown. It does not invent conv
 
 1. Read `references/shared.md` next to this file now. It holds the shared defaults, tones, session rules, round mechanics and red flags used below.
    - If you are not Claude Code, also read `references/<agent>-tools.md` for your agent (`codex`, `cursor`, `gemini`, `copilot`). It says how to ask questions and what is unavailable.
-2. Read `~/.pepper-me/config.json` if it exists, then `.pepper/config.json` in the project on top (project wins). `config.example.json` next to this file documents the `init` block. Shared keys (`preset`, `default_heat`, `default_rigor`, `tone`, `questions_per_round`, `max_questions`, `answer_style`, `recommend`, `research`, `reflect`, `ask_what_i_missed`, `show_progress`, `other_sessions`, `conflict_check`) are described in `references/shared.md`.
+   Before step 2, check for the legacy folder. If `.pepper/` exists in the project and `.pepper-me/` does not, ask with AskUserQuestion: "Move .pepper/ to .pepper-me/ (Recommended)", "Leave it". Never move without the answer. On "Move", use `git mv` for tracked files and `mv` for the rest, then replace `.pepper/` with `.pepper-me/` in any path values inside the moved config. On "Leave it", skip the project config. If both folders exist, ignore `.pepper/`. Pepper Me no longer reads `.pepper/`.
+2. Read `~/.pepper-me/config.json` if it exists, then `.pepper-me/config.json` in the project on top (project wins). `config.example.json` next to this file documents the `init` block. Shared keys (`preset`, `default_heat`, `default_rigor`, `tone`, `questions_per_round`, `max_questions`, `answer_style`, `recommend`, `research`, `reflect`, `ask_what_i_missed`, `show_progress`, `other_sessions`, `conflict_check`) are described in `references/shared.md`.
 3. If neither exists, use the shared defaults in `references/shared.md` plus these:
    - init.path: PROJECT.md
    - init.scan: true
@@ -42,7 +43,7 @@ Look for:
 - **Stack and commands:** package.json scripts, Makefile, pyproject, Cargo.toml, go.mod, Gemfile, composer.json, lock files, Dockerfile, `.tool-versions`. Capture the exact install, dev, build, test, and lint commands.
 - **Conventions:** lint and format configs, tsconfig, editorconfig, directory layout, naming patterns visible in the code, commit style in `git log`.
 - **Verification:** test runner and where tests live, CI config, pre-commit hooks, type checking.
-- **Existing agent context:** CLAUDE.md, AGENTS.md, `.cursor/rules`, `.github/copilot-instructions.md`, `.pepper/brief.md`, memory.
+- **Existing agent context:** CLAUDE.md, AGENTS.md, `.cursor/rules`, `.github/copilot-instructions.md`, `.pepper-me/brief.md`, memory.
 - **Other sessions (only if enabled, or `research` is `deep`):** follow Other sessions in `references/shared.md`. Use a few project keywords for any past-chat search.
 
 Read only the sources listed above. Read nothing else unless the user names it. For a monorepo, scan the root and each package manifest, and ask which scope this file covers.
@@ -205,7 +206,7 @@ Show the file (in update mode, show a diff-style summary of what changes). Then 
 
 After writing, make sure agents actually read `PROJECT.md`. Follow `init.link_agent_files`:
 
-- `ask` (default): if any file in `init.agent_files` exists and doesn't already contain the block below, ask with AskUserQuestion: "Add a pointer to PROJECT.md in <file>? (Recommended)", "No, I'll do it", "Never ask again" (set `link_agent_files` to `never` in `.pepper/config.json`).
+- `ask` (default): if any file in `init.agent_files` exists and doesn't already contain the block below, ask with AskUserQuestion: "Add a pointer to PROJECT.md in <file>? (Recommended)", "No, I'll do it", "Never ask again" (set `link_agent_files` to `never` in `.pepper-me/config.json`).
 - `auto`: add it without asking.
 - `never`: skip.
 
@@ -221,17 +222,35 @@ Read `PROJECT.md` before starting work. It holds this project's purpose, command
 
 If the markers already exist, replace only what is between them.
 
-## 11. Finish
+## 11. Configure pepper me
+
+After linking, ask how this project should be configured, so later `pepper me` runs use it. Ask with AskUserQuestion, three options:
+
+- "Default setup (Recommended)": write nothing. Built-in defaults apply (see `references/shared.md`).
+- "Pick a template": ask which of `quick`, `standard`, `deep`, `audit` (one line each from Presets in `references/shared.md`). Offer only `{"preset": "<name>"}`.
+- "Walk me through it": a short wizard. Ask heat, rigor and tone, one question each, with the default marked. Then ask whether to turn on other-session lookup. Offer only the answers that differ from the defaults.
+
+If the user already passed a preset, heat, rigor or tone as an argument, skip the question and offer those values.
+
+Then offer the keys the run settled:
+
+- Offer only keys the run settled: a heat, rigor, tone or preset the user passed or chose, and `init` values the interview changed (for example a non-default `init.path`, or `link_agent_files: never`). If you offer a `preset`, do not also offer keys that preset sets. Skip keys that still hold their default. Never copy keys from `config.example.json` (see Presets in `references/shared.md`).
+- If there is nothing to offer, skip the write without a message.
+- If `.pepper-me/config.json` exists, keep every key already in it. Add or change only the offered keys, and show the diff.
+- Show the file (or diff), then ask with AskUserQuestion: "Write it (Recommended)", "Edit something", "Skip". Write only after "Write it". Create `.pepper-me/` if needed.
+- Write nothing else to the file. If the user already chose "Never ask again" in step 10, that key is already saved. Do not ask twice.
+
+## 12. Finish
 
 End with 3 lines at most:
 
-- the path written and its version
+- the path written and its version, and `.pepper-me/config.json` if written
 - the number of Open items, if any
 - one suggested next step: `pepper me` for the first task, or "fix the stale README line" if a conflict resolved as out of date
 
 Then stop. Do not begin work.
 
-## 12. Fallback
+## 13. Fallback
 
 - If AskUserQuestion isn't available, ask in plain text as described in Round mechanics in `references/shared.md`.
 - Subagent and session-lookup failures: follow Other sessions in `references/shared.md`.

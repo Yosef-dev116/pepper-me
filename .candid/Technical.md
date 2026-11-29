@@ -87,8 +87,8 @@ Run `candid-review` or `candid-ship` on the diff before every PR and fix finding
 
 ## 8. Security
 
-- No secrets in the repo. `.gitignore` excludes `.pepper/*` (except `.pepper/config.json`), `.conductor/`, `.candid/last-review.json`. Do not commit `.pepper/brief.md` or `.candid/last-review.json`.
-- `.pepper/config.json` is committed and must contain no personal data, tokens or absolute user paths.
+- No secrets in the repo. `.gitignore` excludes `.pepper-me/*` (except `.pepper-me/config.json`), `.conductor/`, `.candid/last-review.json`. Do not commit `.pepper-me/brief.md` or `.candid/last-review.json`.
+- `.pepper-me/config.json` is committed and must contain no personal data, tokens or absolute user paths.
 - Analytics: Fathom loads only when `NEXT_PUBLIC_FATHOM_SITE_ID` is set, via `next/script` in `app/layout.tsx`. No other third-party scripts, trackers or cookies.
 - Install commands shown on the site (`INSTALL` in `lib/site.ts`) must match `README.md` exactly: `/plugin marketplace add ron-myers/pepper-me`, `/plugin install pepper-me@pepper-me`, `npx skills add ron-myers/pepper-me`.
 - Skills that read other sessions' transcripts (`pepper-me` `other_sessions`) stay opt-in: `other_sessions.enabled` defaults to `false`. Never flip that default.
