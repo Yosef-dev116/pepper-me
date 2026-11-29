@@ -132,6 +132,7 @@ export default function Home() {
       {/* 8. Install */}
       <section className="page" id="install" aria-labelledby="h-install">
         <h2 id="h-install">Install</h2>
+        <p className="lede">Pick the agent you use. Not sure? Start with Claude Code, the first tab.</p>
         <InstallTabs commands={INSTALL} />
         <p className="lede">
           Then type <code>pepper me</code>. Works in Claude Code, Gemini CLI, GitHub Copilot CLI, Codex, Cursor, Antigravity, Devin CLI, Factory Droid, Grok Build CLI, Kimi Code, OpenCode, Pi, Qwen Code, Hermes Agent and Muse Code. <Link href="/skills/pepper-me">Usage and options</Link>.

@@ -61,18 +61,19 @@ code, pre { font-variant-ligatures: none; }
 
 /* ---------- header / footer ---------- */
 .top { max-width: 80rem; margin: 0 auto; padding: 1.25rem 1.25rem 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--hair); }
-.mark { font: 400 1.7rem/1 var(--font-d); text-transform: uppercase; text-decoration: none; letter-spacing: 0.02em; display: inline-flex; align-items: center; gap: 0.5rem; }
+.mark { font: 400 1.7rem/1 var(--font-d); text-transform: uppercase; text-decoration: none; letter-spacing: 0.02em; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; }
 .mark::before { content: ''; width: 0.75rem; height: 0.75rem; background: var(--accent); border-radius: 50%; }
-.top nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font: 500 0.82rem/1.2 var(--font-m); }
-.top nav a { padding: 0.5rem 0; text-decoration: none; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; font: 500 0.82rem/1.2 var(--font-m); }
+/* Header and footer links keep the 2.75rem minimum hit area; rows sit flush so wrapping doesn't grow the header. */
+.top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; text-decoration: none; }
 .top nav a:hover { text-decoration: underline; }
 .top nav a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; }
 
 .foot { margin-top: 7rem; border-top: 1px solid var(--rule); }
 .foot-in { max-width: 80rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; display: grid; gap: 1rem; }
 .foot-mark { margin: 0; font: 400 clamp(3rem, 12vw, 8rem)/0.9 var(--font-d); text-transform: uppercase; }
-.foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font: 500 0.85rem var(--font-m); }
-.foot a { display: inline-block; padding: 0.4rem 0; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.5rem; font: 500 0.85rem var(--font-m); }
+.foot ul a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .fine { font: 0.85rem/1.5 var(--font-m); color: var(--muted); margin: 0; }
 
 /* ---------- page + headings ---------- */
