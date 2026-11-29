@@ -327,7 +327,8 @@ h2 + .grid, h2 + .narration { margin-top: 1.75rem; }
 /* Focus outlines the whole card (the real target), not the ragged title text. */
 .articles .panel :is(h2, h3) a:focus-visible { outline: none; }
 .articles .panel :is(h2, h3) a:focus-visible::after { outline: 3px solid var(--focus); outline-offset: -3px; }
-.articles .panel > p.meta { flex-wrap: nowrap; white-space: nowrap; }
+/* Dates may wrap onto two lines, but a single date never breaks. */
+.articles .panel > p.meta > span { white-space: nowrap; }
 .articles .panel > p.meta { margin-top: auto; }
 @media (min-width: 48rem) {
   .articles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
