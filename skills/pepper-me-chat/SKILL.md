@@ -36,3 +36,10 @@ Open with 3 to 4 lines: "Here's what I think you want." Cover goal, audience, wh
 ## 6. Limits
 - Approving the brief does not approve sending, paying, signing or deleting. Keep using the agent's own approval step for those.
 - Do not run `pepper me` or `pepper me init` here. They are for coding sessions.
+
+## 7. Recurring or scheduled work
+- If the task will repeat (a routine, a schedule, "every morning"), say so in the reflection. Ask once: how often, what done looks like each run, and which steps need approval each run.
+- Save the brief with `recurring: true` and an "Each run" list: what to do, what to skip, what needs approval.
+- On later runs, read the saved brief first. Do not run the kickoff again. Ask only if the task changed or the brief is missing.
+- The saved brief grants no approval. Sending, paying, signing and deleting keep the agent's own approval step on every run.
+- If a run hits something the brief does not cover, stop that step, tell the user, and wait.

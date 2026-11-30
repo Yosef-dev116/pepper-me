@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.1 - 2026-11-30
+
+- `pepper-me-chat` handles recurring and scheduled work (#75). It asks how often, what done looks like each run and what needs approval, saves the brief with `recurring: true` and an "Each run" list, and reads the saved brief on later runs instead of asking again. The saved brief grants no approval for sending, paying, signing or deleting.
+- If the user never answers the kickoff questions, `pepper-me-chat` writes the brief with assumptions marked and waits. It never starts the task without approval (#74).
+
 ## 0.11.0 - 2026-11-30
 
 - New skill `pepper-me-chat` (#73) for always-on personal agents and chats with no project folder. Type `pepper chat`. It reflects, asks up to 3 questions per message (cards if the app has them, otherwise numbered options), writes a short brief to the agent's memory or files, and starts only after approval. It never counts as approval for sending, paying, signing or deleting.
