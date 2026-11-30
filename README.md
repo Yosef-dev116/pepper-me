@@ -52,6 +52,10 @@ The skills are the same on every agent. Most agents have their own manifest at t
 | Hermes Agent | `hermes plugins install ron-myers/pepper-me --enable` | [`hermes-tools.md`](skills/pepper-me/references/hermes-tools.md). Manifest: `plugin.json` (Agent Plugins v1). |
 | Muse Code | `git clone https://github.com/ron-myers/pepper-me.git`, then in the clone `muse plugins install ./` and `muse plugins approve pepper-me` | [`muse-tools.md`](skills/pepper-me/references/muse-tools.md). Manifest: `.muse-plugin/plugin.json`. |
 
+### Personal agents
+
+Always-on agents you message in a chat thread (Grok Bot, OpenAI Dots, Claude Duet, Meta Muse) are not supported yet. A chat-first skill is planned in [#73](https://github.com/ron-myers/pepper-me/issues/73). What each vendor documents today is in [`docs/personal-agents/`](docs/personal-agents/README.md) and at [pepperme.dev/install/personal-agents](https://www.pepperme.dev/install/personal-agents).
+
 ### Desktop apps
 
 Step-by-step install for Claude Desktop, the ChatGPT desktop app, Cursor and Windsurf is at [pepperme.dev/install/desktop](https://www.pepperme.dev/install/desktop). In short:

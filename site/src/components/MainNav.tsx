@@ -8,6 +8,7 @@ const LINKS = [
   { href: '/#skills', label: 'Skills', match: '/skills' },
   { href: '/#install', label: 'Install' },
   { href: '/install/desktop', label: 'Desktop apps', match: '/install/desktop' },
+  { href: '/install/personal-agents', label: 'Personal agents', match: '/install/personal-agents' },
   { href: '/articles', label: 'Articles', match: '/articles', articles: true },
   { href: '/changelog', label: 'Changelog', match: '/changelog' },
 ]

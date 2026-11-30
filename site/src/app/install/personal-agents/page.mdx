@@ -1,0 +1,35 @@
+import { pageMeta } from '@/lib/meta'
+
+export const metadata = pageMeta({
+  title: 'Pepper Me on personal agents',
+  description: 'What Grok Bot, OpenAI Dots, Claude Duet and Meta Muse document today for skills, questions, memory and approvals.',
+  path: '/install/personal-agents',
+})
+
+# Personal agents
+
+Grok Bot, OpenAI Dots, Claude Duet and Meta Muse are always-on agents you message in a chat thread. Pepper Me's skills are written for coding sessions. A chat-first skill for these agents is planned in [issue 73](https://github.com/ron-myers/pepper-me/issues/73). This page lists what each vendor documents. It is not an install guide yet.
+
+For terminal agents, see [Install](/#install). For desktop apps, see [Install in desktop apps](/install/desktop).
+
+Everything below comes from each vendor's public pages, read on 2026-11-29. Links to each page are in the [notes](https://github.com/ron-myers/pepper-me/tree/stable/docs/personal-agents).
+
+## Claude Duet
+
+Anthropic says Duet "carries over your memory, skills, and connected apps from your Claude account". If that carries over as described, a skill added to your Claude account should appear in Duet. We haven't confirmed that for Pepper Me. See [Install in desktop apps](/install/desktop) for adding a skill to Claude. The pages give no steps for adding skills inside Duet. Before it sends, pays, signs or deletes, Duet shows the action and waits for approval.
+
+## Grok Bot
+
+xAI's docs describe saving a skill from chat ("Save the process we just used as a skill called ...") and installing packaged skills from **Connect apps**. They do not describe `SKILL.md` import. Source: [Skills and routines](https://docs.x.ai/grok-bot/skills-routines-and-automations).
+
+## OpenAI Dots
+
+OpenAI's help pages describe connecting plugins in ChatGPT and, with a connected computer, local skills. They give no steps to import a skill folder into a dot. Questions arrive as chat messages. Source: [Getting started with your dot](https://help.openai.com/articles/20001530).
+
+## Meta Muse
+
+Meta's pages describe a chat thread with approval cards and memory files such as `MEMORY.md`. They do not describe adding skills. Source: [Introducing Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/).
+
+---
+
+[Install in terminal agents](/#install) · [Source](https://github.com/ron-myers/pepper-me) · [Changelog](/changelog)

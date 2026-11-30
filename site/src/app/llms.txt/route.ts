@@ -121,6 +121,7 @@ Desktop apps (Claude Desktop, ChatGPT desktop app, Cursor, Windsurf): [step-by-s
 ${articleList}## Links
 
 - [Install in desktop apps](${SITE_URL}/install/desktop)
+- [Personal agents: what each vendor documents](${SITE_URL}/install/personal-agents)
 - [Changelog](${SITE_URL}/changelog)
 - [Source and README](${REPO_URL})
 - [Skill source: pepper-me](${REPO_URL}/blob/stable/skills/pepper-me/SKILL.md)
