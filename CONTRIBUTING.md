@@ -12,7 +12,7 @@ Thanks for helping make pepper me better.
 ## How to contribute
 
 1. Fork the repo and create a branch.
-2. Edit the skill you are changing: `skills/pepper-me/SKILL.md`, `skills/pepper-me-init/SKILL.md` or `skills/pepper-me-feedback/SKILL.md`. Keep instructions short and testable. For the marketing site, edit `site/` and follow `PRODUCT.md` and `DESIGN.md`.
+2. Edit the skill you are changing: `skills/pepper-me/SKILL.md`, `skills/pepper-me-init/SKILL.md`, `skills/pepper-me-chat/SKILL.md` or `skills/pepper-me-feedback/SKILL.md`. Keep instructions short and testable. For the marketing site, edit `site/` and follow `PRODUCT.md` and `DESIGN.md`.
 3. If you add a config option, add it to `config.example.json`, the defaults list (in `SKILL.md`, or in both `references/shared.md` copies if the key is shared) and the README.
 4. Try your change in a real session. Paste a short transcript or brief in the pull request.
 5. Add a line to `CHANGELOG.md`.

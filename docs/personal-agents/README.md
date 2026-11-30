@@ -2,7 +2,7 @@
 
 Notes on always-on personal agents (Grok Bot, OpenAI Dots, Claude Duet, Meta Muse). Tracked in [#71](https://github.com/ron-myers/pepper-me/issues/71), staged as #72 to #77.
 
-Everything here comes from each vendor's public pages, read on 2026-11-29. Each file lists what the pages say and what they do not say. The skills in this repo are written for coding sessions. A chat-first skill for these agents is planned in [#73](https://github.com/ron-myers/pepper-me/issues/73). Until it ships, these notes are the reference. They are not install instructions.
+Everything here comes from each vendor's public pages, read on 2026-11-29. Each file lists what the pages say and what they do not say. The skills in this repo are written for coding sessions. The chat-first skill [`pepper-me-chat`](../../skills/pepper-me-chat/SKILL.md) ([#73](https://github.com/ron-myers/pepper-me/issues/73)) is written for these agents. We have not run it in them yet. These notes are the reference. They are not install instructions.
 
 | Agent | Adding a skill | How it asks questions | Memory and files | Approval for send, pay, delete |
 |---|---|---|---|---|

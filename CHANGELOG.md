@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 - 2026-11-30
+
+- New skill `pepper-me-chat` (#73) for always-on personal agents and chats with no project folder. Type `pepper chat`. It reflects, asks up to 3 questions per message (cards if the app has them, otherwise numbered options), writes a short brief to the agent's memory or files, and starts only after approval. It never counts as approval for sending, paying, signing or deleting.
+- `pepper-me` is unchanged. The new skill has no config file and does not read `references/shared.md`.
+- `pepper-me-chat` is listed in `.muse-plugin/plugin.json` and `GEMINI.md`.
+
 ## 0.10.0 - 2026-11-30
 
 - `pepper me init` now keeps briefs out of git (#78). New step 11 appends `.pepper-me/*` and `!.pepper-me/config.json` to `.gitignore`, so only the config is tracked. It adds only missing lines and never edits the rest of the file. It skips when `brief.save` is `false`, when `brief.path` is outside `.pepper-me/`, outside a git repo, and when `.gitignore` already ignores the `.pepper-me` folder or its contents. It also runs when init finds nothing else to update, and it tells you if briefs are already tracked.

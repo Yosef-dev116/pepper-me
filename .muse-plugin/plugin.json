@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "pepper-me",
   "displayName": "Pepper Me",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Run a kickoff meeting with your agent before it starts work. It asks the questions a sharp colleague would, checks for conflicts, and writes a brief you approve.",
   "compat": {
     "source": "native",
@@ -13,6 +13,10 @@
       {
         "id": "pepper-me",
         "path": "skills/pepper-me/SKILL.md"
+      },
+      {
+        "id": "pepper-me-chat",
+        "path": "skills/pepper-me-chat/SKILL.md"
       },
       {
         "id": "pepper-me-feedback",

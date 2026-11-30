@@ -28,7 +28,7 @@ The skills are Markdown and JSON only. They have no build, test or lint commands
 | Site build | `cd site && npm run build` (static export to `site/out`) |
 | Site preview | `cd site && npm start` (serves `out/`; run build first) |
 
-- Skills: `skills/pepper-me/SKILL.md`, `skills/pepper-me-init/SKILL.md` (each with a `config.example.json`), and `skills/pepper-me-feedback/SKILL.md`
+- Skills: `skills/pepper-me/SKILL.md`, `skills/pepper-me-init/SKILL.md` (each with a `config.example.json`), `skills/pepper-me-feedback/SKILL.md`, and `skills/pepper-me-chat/SKILL.md` (no config file)
 - Packaging: Claude Code plugin (`.claude-plugin/plugin.json`, `marketplace.json`), plus `.codex-plugin/`, `.cursor-plugin/`, `gemini-extension.json` and `GEMINI.md`. The current version is in `.claude-plugin/plugin.json`. `scripts/bump-version.sh` bumps every file in `.version-bump.json` (needs `jq`).
 - Install paths: skills.sh (`npx skills add ron-myers/pepper-me`, primary on the site), Claude Code plugin, Gemini CLI extension, Copilot CLI marketplace. See README "Other agents".
 - Site: Next.js 16 App Router, TypeScript, MDX, static export. Serves `llms.txt`.

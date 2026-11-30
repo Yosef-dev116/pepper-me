@@ -12,6 +12,7 @@ Agents get the one-line ticket. They're capable, but they can only work with the
 |---|---|---|
 | [`pepper-me`](#pepper-me) | A kickoff meeting before any task. Your agent asks, you answer, you approve a brief. | Available |
 | [`pepper-me-init`](#pepper-me-init) | The same idea for a whole project. Interviews you once and writes `PROJECT.md`, the context file your agent reads every session. | Available |
+| [`pepper-me-chat`](#pepper-me-chat) | A short kickoff for always-on personal agents and chats with no project folder. Questions as numbered options, the brief approved in chat. | Available |
 | [`pepper-me-feedback`](#pepper-me-feedback) | Send feedback on Pepper Me from inside your agent. It changes your settings, opens a GitHub issue, or drafts an email, and waits for your OK. | Available |
 
 ## Install
@@ -54,7 +55,7 @@ The skills are the same on every agent. Most agents have their own manifest at t
 
 ### Personal agents
 
-Always-on agents you message in a chat thread (Grok Bot, OpenAI Dots, Claude Duet, Meta Muse) are not supported yet. A chat-first skill is planned in [#73](https://github.com/ron-myers/pepper-me/issues/73). What each vendor documents today is in [`docs/personal-agents/`](docs/personal-agents/README.md) and at [pepperme.dev/install/personal-agents](https://www.pepperme.dev/install/personal-agents).
+Always-on agents you message in a chat thread (Grok Bot, OpenAI Dots, Claude Duet, Meta Muse) have a chat-first skill, [`pepper-me-chat`](#pepper-me-chat) (#73). We have not run it in these agents yet. What each vendor documents today is in [`docs/personal-agents/`](docs/personal-agents/README.md) and at [pepperme.dev/install/personal-agents](https://www.pepperme.dev/install/personal-agents).
 
 ### Desktop apps
 
@@ -374,6 +375,14 @@ The `init` block in the same config files as `pepper me`. See `skills/pepper-me-
 `update_gitignore` is `auto`, `ask` or `never`. By default init adds `.pepper-me/*` and `!.pepper-me/config.json` to `.gitignore`, so briefs stay out of git and the config stays in.
 
 At the end of a run, init asks how to configure pepper me. Pick the default setup (nothing is written), pick a template (`quick`, `standard`, `deep` or `audit`), or walk through a short wizard for heat, rigor, tone and other-session lookup. Init writes `.pepper-me/config.json` with only the settings you chose. You see the file first and nothing is written until you approve. An existing file keeps all its keys.
+
+---
+
+## pepper-me-chat
+
+> Type `pepper chat` in a messaging thread. Your agent asks a few questions in chat, writes a short brief, and starts only after you approve it.
+
+For personal agents and chats with no project folder. Agents with a project folder use `pepper-me`. It has no config file. Questions use the app's cards if it has them, otherwise numbered options you answer like `1a 2c`. The brief goes to the agent's memory or files if it has them, otherwise it shows in chat. Approving a brief never approves sending, paying, signing or deleting. The agent's own approval step still applies. What each vendor documents is in [`docs/personal-agents/`](docs/personal-agents/README.md).
 
 ---
 
