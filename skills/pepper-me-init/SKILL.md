@@ -21,6 +21,7 @@ Pepper Me init records what is true and what is unknown. It does not invent conv
    - init.path: PROJECT.md
    - init.scan: true
    - init.link_agent_files: ask
+   - init.update_gitignore: auto
    - init.agent_files: ["CLAUDE.md", "AGENTS.md"]
 4. Parse arguments after the trigger, any order, all optional:
    - Preset: `quick`, `standard`, `deep`, `audit` (see Presets in `references/shared.md`)
@@ -222,7 +223,25 @@ Read `PROJECT.md` before starting work. It holds this project's purpose, command
 
 If the markers already exist, replace only what is between them.
 
-## 11. Configure pepper me
+## 11. Ignore briefs in git
+
+Keep briefs out of git and keep the config in. Follow `init.update_gitignore`:
+
+- `auto` (default): if `.gitignore` is missing either line below, and `brief.save` is not `false`, add the missing lines without asking. Create `.gitignore` if it does not exist.
+- `ask`: same check, but first ask with AskUserQuestion: "Ignore briefs, keep config in git (Recommended)", "No, commit briefs too", "Never ask again" (set `update_gitignore` to `never` in `.pepper-me/config.json`).
+- `never`: skip.
+
+The lines:
+
+```
+.pepper-me/*
+!.pepper-me/config.json
+```
+
+- Append only the missing lines, at the end. Keep the negation after the ignore line. Never edit or reformat anything else.
+- Say in the Finish step that `.gitignore` changed.
+
+## 12. Configure pepper me
 
 After linking, ask how this project should be configured, so later `pepper me` runs use it. Ask with AskUserQuestion, three options:
 
@@ -238,19 +257,19 @@ Then offer the keys the run settled:
 - If there is nothing to offer, skip the write without a message.
 - If `.pepper-me/config.json` exists, keep every key already in it. Add or change only the offered keys, and show the diff.
 - Show the file (or diff), then ask with AskUserQuestion: "Write it (Recommended)", "Edit something", "Skip". Write only after "Write it". Create `.pepper-me/` if needed.
-- Write nothing else to the file. If the user already chose "Never ask again" in step 10, that key is already saved. Do not ask twice.
+- Write nothing else to the file. If the user already chose "Never ask again" in step 10 or 11, that key is already saved. Do not ask twice.
 
-## 12. Finish
+## 13. Finish
 
 End with 3 lines at most:
 
-- the path written and its version, and `.pepper-me/config.json` if written
+- the path written and its version, plus `.pepper-me/config.json` and `.gitignore` if written
 - the number of Open items, if any
 - one suggested next step: `pepper me` for the first task, or "fix the stale README line" if a conflict resolved as out of date
 
 Then stop. Do not begin work.
 
-## 13. Fallback
+## 14. Fallback
 
 - If AskUserQuestion isn't available, ask in plain text as described in Round mechanics in `references/shared.md`.
 - Subagent and session-lookup failures: follow Other sessions in `references/shared.md`.

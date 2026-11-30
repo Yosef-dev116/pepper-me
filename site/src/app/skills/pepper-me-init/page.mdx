@@ -68,12 +68,15 @@ The `init` block goes in the same config files as `pepper me`. See `skills/peppe
     "path": "PROJECT.md",
     "scan": true,
     "link_agent_files": "ask",
+    "update_gitignore": "auto",
     "agent_files": ["CLAUDE.md", "AGENTS.md"]
   }
 }
 ```
 
 `link_agent_files` is `ask`, `auto` or `never`.
+
+`update_gitignore` is `auto`, `ask` or `never`. By default init adds `.pepper-me/*` and `!.pepper-me/config.json` to `.gitignore`, so briefs stay out of git and the config stays in.
 
 ## Other agents
 
