@@ -227,7 +227,7 @@ If the markers already exist, replace only what is between them.
 
 Keep briefs out of git and keep the config in. Follow `init.update_gitignore`:
 
-- `auto` (default): if `.gitignore` is missing either line below, and `brief.save` is not `false`, add the missing lines without asking. Create `.gitignore` if it does not exist.
+- `auto` (default): if `.gitignore` is missing either line below, and `brief.save` (from the merged config) is not `false`, add the missing lines without asking. Create `.gitignore` if it does not exist.
 - `ask`: same check, but first ask with AskUserQuestion: "Ignore briefs, keep config in git (Recommended)", "No, commit briefs too", "Never ask again" (set `update_gitignore` to `never` in `.pepper-me/config.json`).
 - `never`: skip.
 
@@ -238,6 +238,8 @@ The lines:
 !.pepper-me/config.json
 ```
 
+- Skip if the project is not a git repository.
+- Skip if `.gitignore` already ignores the whole folder (a `.pepper-me` or `.pepper-me/` line). The user already chose.
 - Append only the missing lines, at the end. Keep the negation after the ignore line. Never edit or reformat anything else.
 - Say in the Finish step that `.gitignore` changed.
 
