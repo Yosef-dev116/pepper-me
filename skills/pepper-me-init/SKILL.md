@@ -21,6 +21,7 @@ Pepper Me init records what is true and what is unknown. It does not invent conv
    - init.path: PROJECT.md
    - init.scan: true
    - init.link_agent_files: ask
+   - init.update_gitignore: auto
    - init.agent_files: ["CLAUDE.md", "AGENTS.md"]
 4. Parse arguments after the trigger, any order, all optional:
    - Preset: `quick`, `standard`, `deep`, `audit` (see Presets in `references/shared.md`)
@@ -57,7 +58,7 @@ Tell the user in one line what you read ("Read README, package.json, CI config, 
   - Treat every settled answer as settled. Do not ask it again.
   - Re-check scan facts against the file. If the repo now disagrees (new test runner, renamed script), that is a conflict card, not a silent edit.
   - Ask first about Open items, then about anything the user says changed, then about gaps in sections that are empty.
-  - If nothing changed and nothing is open, say so and stop. Do not manufacture questions.
+  - If nothing changed and nothing is open, say so, run step 11 only, then stop. Do not manufacture questions.
 
 ## 3. Reflect
 
@@ -222,9 +223,36 @@ Read `PROJECT.md` before starting work. It holds this project's purpose, command
 
 If the markers already exist, replace only what is between them.
 
-## 11. Configure pepper me
+## 11. Ignore briefs in git
 
-After linking, ask how this project should be configured, so later `pepper me` runs use it. Ask with AskUserQuestion, three options:
+Keep briefs out of git and keep the config in. Read the `brief` block from the merged config. `brief.save` defaults to `true` and `brief.path` defaults to `.pepper-me/brief.md`. Skip this step without a message if any of these is true:
+
+- The project is not a git repository.
+- `brief.save` is `false`.
+- `brief.path` is outside `.pepper-me/`.
+- `.gitignore` already has an ignore line for the folder or its contents: `.pepper-me`, `.pepper-me/`, `.pepper-me/*` or `.pepper-me/**`, with or without a leading `/` or `**/`. The user already chose. If `!.pepper-me/config.json` sits above that line, it has no effect: tell the user the config is ignored, and change nothing.
+
+Otherwise follow `init.update_gitignore`:
+
+- `auto` (default): add the lines without asking. Create `.gitignore` if it does not exist.
+- `ask`: first ask with AskUserQuestion: "Ignore briefs, keep config in git (Recommended)", "No, commit briefs too" (set `update_gitignore` to `never` in `.pepper-me/config.json`). Add the lines only on the first answer.
+- `never`: skip.
+
+The lines:
+
+```
+.pepper-me/*
+!.pepper-me/config.json
+```
+
+- Add only the missing line or lines. If the file does not end in a newline, add one first. Append at the end. Never edit or reformat any other line.
+- The negation must come after the ignore line. If `!.pepper-me/config.json` is already there, insert the ignore line directly above it.
+- If `git ls-files .pepper-me` lists files other than `config.json`, tell the user the new lines do not untrack them. Do not run `git rm --cached`.
+- When you change `.gitignore`, say so in one line right away, such as "Added 2 lines to .gitignore". The Finish step repeats it, and step 2's early exit relies on this line.
+
+## 12. Configure pepper me
+
+After the steps above, ask how this project should be configured, so later `pepper me` runs use it. Ask with AskUserQuestion, three options:
 
 - "Default setup (Recommended)": write nothing. Built-in defaults apply (see `references/shared.md`).
 - "Pick a template": ask which of `quick`, `standard`, `deep`, `audit` (one line each from Presets in `references/shared.md`). Offer only `{"preset": "<name>"}`.
@@ -238,19 +266,19 @@ Then offer the keys the run settled:
 - If there is nothing to offer, skip the write without a message.
 - If `.pepper-me/config.json` exists, keep every key already in it. Add or change only the offered keys, and show the diff.
 - Show the file (or diff), then ask with AskUserQuestion: "Write it (Recommended)", "Edit something", "Skip". Write only after "Write it". Create `.pepper-me/` if needed.
-- Write nothing else to the file. If the user already chose "Never ask again" in step 10, that key is already saved. Do not ask twice.
+- Write nothing else to the file. If the user already chose "Never ask again" in step 10, or "No, commit briefs too" in step 11, that key is already saved. Do not ask twice.
 
-## 12. Finish
+## 13. Finish
 
 End with 3 lines at most:
 
-- the path written and its version, and `.pepper-me/config.json` if written
+- the path written and its version, plus `.pepper-me/config.json` and `.gitignore` if written
 - the number of Open items, if any
 - one suggested next step: `pepper me` for the first task, or "fix the stale README line" if a conflict resolved as out of date
 
 Then stop. Do not begin work.
 
-## 13. Fallback
+## 14. Fallback
 
 - If AskUserQuestion isn't available, ask in plain text as described in Round mechanics in `references/shared.md`.
 - Subagent and session-lookup failures: follow Other sessions in `references/shared.md`.
