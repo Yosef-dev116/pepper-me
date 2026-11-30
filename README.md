@@ -323,7 +323,7 @@ Every new session starts cold. The agent re-learns your commands, guesses your c
 4. **Checks for conflicts.** README says Jest, package.json says Vitest. You see both and choose.
 5. **Writes `PROJECT.md`.** You approve a preview first. Unknowns are marked open, never guessed.
 6. **Links it.** With your OK, it appends a three-line pointer to `CLAUDE.md` or `AGENTS.md` so agents read the file. It touches nothing else in them.
-7. **Ignores briefs in git.** By default it appends `.pepper-me/*` and `!.pepper-me/config.json` to `.gitignore` without asking, so briefs stay local and the config stays in. It skips outside a git repo, and when `.gitignore` already ignores the whole `.pepper-me` folder. Set `update_gitignore` to `ask` or `never` to change that.
+7. **Ignores briefs in git.** By default it appends `.pepper-me/*` and `!.pepper-me/config.json` to `.gitignore` without asking, so briefs stay local and the config stays in. It skips outside a git repo, and when `.gitignore` already ignores the `.pepper-me` folder or its contents. Set `update_gitignore` to `ask` or `never` to change that.
 
 ### Re-running
 

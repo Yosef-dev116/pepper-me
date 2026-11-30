@@ -225,17 +225,16 @@ If the markers already exist, replace only what is between them.
 
 ## 11. Ignore briefs in git
 
-Keep briefs out of git and keep the config in. Skip this step without a message if any of these is true:
+Keep briefs out of git and keep the config in. Read the `brief` block from the merged config. `brief.save` defaults to `true` and `brief.path` defaults to `.pepper-me/brief.md`. Skip this step without a message if any of these is true:
 
 - The project is not a git repository.
-- `brief.save` (from the merged config) is `false`.
-- `brief.path` (from the merged config, default `.pepper-me/brief.md`) is outside `.pepper-me/`.
-- `.gitignore` already ignores the whole folder: a `.pepper-me` line, with or without a leading `/`, a trailing `/` or a leading `**/`. The user already chose.
-- Both lines below are already there. An equivalent pattern counts, such as `/.pepper-me/*` or `.pepper-me/**`.
+- `brief.save` is `false`.
+- `brief.path` is outside `.pepper-me/`.
+- `.gitignore` already has an ignore line for the folder or its contents: `.pepper-me`, `.pepper-me/`, `.pepper-me/*` or `.pepper-me/**`, with or without a leading `/` or `**/`. The user already chose. If `!.pepper-me/config.json` sits above that line, it has no effect: tell the user the config is ignored, and change nothing.
 
 Otherwise follow `init.update_gitignore`:
 
-- `auto` (default): add the missing lines without asking. Create `.gitignore` if it does not exist.
+- `auto` (default): add the lines without asking. Create `.gitignore` if it does not exist.
 - `ask`: first ask with AskUserQuestion: "Ignore briefs, keep config in git (Recommended)", "No, commit briefs too" (set `update_gitignore` to `never` in `.pepper-me/config.json`). Add the lines only on the first answer.
 - `never`: skip.
 
@@ -246,10 +245,10 @@ The lines:
 !.pepper-me/config.json
 ```
 
-- Append the missing lines at the end. Never edit or reformat any other line.
-- The negation must come after the ignore line. If `!.pepper-me/config.json` is already there and the ignore line is missing, insert the ignore line directly above it.
+- Add only the missing line or lines. If the file does not end in a newline, add one first. Append at the end. Never edit or reformat any other line.
+- The negation must come after the ignore line. If `!.pepper-me/config.json` is already there, insert the ignore line directly above it.
 - If `git ls-files .pepper-me` lists files other than `config.json`, tell the user the new lines do not untrack them. Do not run `git rm --cached`.
-- Say in the Finish step that `.gitignore` changed.
+- When you change `.gitignore`, say so in one line right away, such as "Added 2 lines to .gitignore". The Finish step repeats it, and step 2's early exit relies on this line.
 
 ## 12. Configure pepper me
 
