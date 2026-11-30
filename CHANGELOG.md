@@ -2,8 +2,8 @@
 
 ## 0.10.0 - 2026-11-30
 
-- `pepper me init` now keeps briefs out of git (#78). New step 11 appends `.pepper-me/*` and `!.pepper-me/config.json` to `.gitignore`, so only the config is tracked. It adds only missing lines and never edits the rest of the file. It skips when `brief.save` is `false`, outside a git repo, and when `.gitignore` already ignores the whole `.pepper-me` folder.
-- New `init.update_gitignore` key: `auto` (default) adds the lines, `ask` asks first with a "Never ask again" option, `never` skips. Updated in `SKILL.md`, `config.example.json`, the README and the site. Steps 11 to 13 are now 12 to 14.
+- `pepper me init` now keeps briefs out of git (#78). New step 11 appends `.pepper-me/*` and `!.pepper-me/config.json` to `.gitignore`, so only the config is tracked. It adds only missing lines and never edits the rest of the file. It skips when `brief.save` is `false`, when `brief.path` is outside `.pepper-me/`, outside a git repo, and when `.gitignore` already ignores the whole `.pepper-me` folder. It also runs when init finds nothing else to update, and it tells you if briefs are already tracked.
+- New `init.update_gitignore` key: `auto` (default) adds the lines, `ask` asks first ("No, commit briefs too" saves `never`), `never` skips. Updated in `SKILL.md`, `config.example.json`, the README and the site. Steps 11 to 13 are now 12 to 14.
 
 ## 0.9.0 - 2026-11-28
 

@@ -58,7 +58,7 @@ Tell the user in one line what you read ("Read README, package.json, CI config, 
   - Treat every settled answer as settled. Do not ask it again.
   - Re-check scan facts against the file. If the repo now disagrees (new test runner, renamed script), that is a conflict card, not a silent edit.
   - Ask first about Open items, then about anything the user says changed, then about gaps in sections that are empty.
-  - If nothing changed and nothing is open, say so and stop. Do not manufacture questions.
+  - If nothing changed and nothing is open, say so, run step 11 only, then stop. Do not manufacture questions.
 
 ## 3. Reflect
 
@@ -225,10 +225,18 @@ If the markers already exist, replace only what is between them.
 
 ## 11. Ignore briefs in git
 
-Keep briefs out of git and keep the config in. Follow `init.update_gitignore`:
+Keep briefs out of git and keep the config in. Skip this step without a message if any of these is true:
 
-- `auto` (default): if `.gitignore` is missing either line below, and `brief.save` (from the merged config) is not `false`, add the missing lines without asking. Create `.gitignore` if it does not exist.
-- `ask`: same check, but first ask with AskUserQuestion: "Ignore briefs, keep config in git (Recommended)", "No, commit briefs too", "Never ask again" (set `update_gitignore` to `never` in `.pepper-me/config.json`).
+- The project is not a git repository.
+- `brief.save` (from the merged config) is `false`.
+- `brief.path` (from the merged config, default `.pepper-me/brief.md`) is outside `.pepper-me/`.
+- `.gitignore` already ignores the whole folder: a `.pepper-me` line, with or without a leading `/`, a trailing `/` or a leading `**/`. The user already chose.
+- Both lines below are already there. An equivalent pattern counts, such as `/.pepper-me/*` or `.pepper-me/**`.
+
+Otherwise follow `init.update_gitignore`:
+
+- `auto` (default): add the missing lines without asking. Create `.gitignore` if it does not exist.
+- `ask`: first ask with AskUserQuestion: "Ignore briefs, keep config in git (Recommended)", "No, commit briefs too" (set `update_gitignore` to `never` in `.pepper-me/config.json`). Add the lines only on the first answer.
 - `never`: skip.
 
 The lines:
@@ -238,14 +246,14 @@ The lines:
 !.pepper-me/config.json
 ```
 
-- Skip if the project is not a git repository.
-- Skip if `.gitignore` already ignores the whole folder (a `.pepper-me` or `.pepper-me/` line). The user already chose.
-- Append only the missing lines, at the end. Keep the negation after the ignore line. Never edit or reformat anything else.
+- Append the missing lines at the end. Never edit or reformat any other line.
+- The negation must come after the ignore line. If `!.pepper-me/config.json` is already there and the ignore line is missing, insert the ignore line directly above it.
+- If `git ls-files .pepper-me` lists files other than `config.json`, tell the user the new lines do not untrack them. Do not run `git rm --cached`.
 - Say in the Finish step that `.gitignore` changed.
 
 ## 12. Configure pepper me
 
-After linking, ask how this project should be configured, so later `pepper me` runs use it. Ask with AskUserQuestion, three options:
+After the steps above, ask how this project should be configured, so later `pepper me` runs use it. Ask with AskUserQuestion, three options:
 
 - "Default setup (Recommended)": write nothing. Built-in defaults apply (see `references/shared.md`).
 - "Pick a template": ask which of `quick`, `standard`, `deep`, `audit` (one line each from Presets in `references/shared.md`). Offer only `{"preset": "<name>"}`.
@@ -259,7 +267,7 @@ Then offer the keys the run settled:
 - If there is nothing to offer, skip the write without a message.
 - If `.pepper-me/config.json` exists, keep every key already in it. Add or change only the offered keys, and show the diff.
 - Show the file (or diff), then ask with AskUserQuestion: "Write it (Recommended)", "Edit something", "Skip". Write only after "Write it". Create `.pepper-me/` if needed.
-- Write nothing else to the file. If the user already chose "Never ask again" in step 10 or 11, that key is already saved. Do not ask twice.
+- Write nothing else to the file. If the user already chose "Never ask again" in step 10, or "No, commit briefs too" in step 11, that key is already saved. Do not ask twice.
 
 ## 13. Finish
 
