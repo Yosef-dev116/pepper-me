@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.2 - 2026-11-30
+
+- `pepper-me-chat` has task types for non-coding work (#76): campaign, research brief, deck, hire, purchase and decision memo. New file `skills/pepper-me-chat/references/task-types.md`. Each type asks who it is for, what done looks like, budget, deadline and who approves, plus its own questions. They are called task types, not presets, so they do not clash with the `quick`, `standard`, `deep` and `audit` config presets.
+- Hire keeps candidate details out of saved briefs. Purchase leaves the buying to the agent's own approval step.
+
 ## 0.11.1 - 2026-11-30
 
 - `pepper-me-chat` handles recurring and scheduled work (#75). It asks how often, what done looks like each run and what needs approval, saves the brief with `recurring: true` and an "Each run" list, and reads the saved brief on later runs instead of asking again. The saved brief grants no approval for sending, paying, signing or deleting.

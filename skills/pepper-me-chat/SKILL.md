@@ -18,6 +18,7 @@ Open with 3 to 4 lines: "Here's what I think you want." Cover goal, audience, wh
 ## 3. Ask in rounds
 - Ask up to 3 questions per message. Hold the rest until they answer.
 - Use the app's question cards if it has them. Otherwise number the questions and letter the options. The user can reply "1a 2c".
+- If the task fits a type in `references/task-types.md` (campaign, research brief, deck, hire, purchase, decision memo), ask that type's questions first. Skip any the context already answers.
 - Put your best guess first and mark it "(Recommended)".
 - Offer "You decide" when a wrong answer is easy to change.
 - "go", "enough" or "write it" ends the questions at once.

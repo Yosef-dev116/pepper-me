@@ -382,7 +382,7 @@ At the end of a run, init asks how to configure pepper me. Pick the default setu
 
 > Type `pepper chat` in a messaging thread. Your agent asks a few questions in chat, writes a short brief, and starts only after you approve it.
 
-For personal agents and chats with no project folder. Agents with a project folder use `pepper-me`. It has no config file. Questions use the app's cards if it has them, otherwise numbered options you answer like `1a 2c`. The brief goes to the agent's memory or files if it has them, otherwise it shows in chat. Approving a brief never approves sending, paying, signing or deleting. The agent's own approval step still applies. What each vendor documents is in [`docs/personal-agents/`](docs/personal-agents/README.md).
+For personal agents and chats with no project folder. Agents with a project folder use `pepper-me`. It has no config file. Questions use the app's cards if it has them, otherwise numbered options you answer like `1a 2c`. The brief goes to the agent's memory or files if it has them, otherwise it shows in chat. Approving a brief never approves sending, paying, signing or deleting. The agent's own approval step still applies. For campaigns, research briefs, decks, hires, purchases and decision memos it asks a few type-specific questions first (`references/task-types.md`). What each vendor documents is in [`docs/personal-agents/`](docs/personal-agents/README.md).
 
 ---
 
