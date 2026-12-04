@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.3 - 2026-12-04
+
+- `pepper-me` prints the full brief as a chat message before the approve question, even when the brief is saved to a file (#85). A file write or tool output does not count. Before, the approve card could show with no brief in view.
+- The approve question carries a 3 to 4 line brief summary, and the full brief in the "Approve and start" `preview` field. Agents with no `preview` field skip that part. The question box can cover the chat, so the brief must show inside it.
+
 ## 0.11.2 - 2026-11-30
 
 - `pepper-me-chat` has task types for non-coding work (#76): campaign, research brief, deck, hire, purchase and decision memo. New file `skills/pepper-me-chat/references/task-types.md`. Each type asks who it is for, what done looks like, budget, deadline and who approves, plus its own questions. They are called task types, not presets, so they do not clash with the `quick`, `standard`, `deep` and `audit` config presets.

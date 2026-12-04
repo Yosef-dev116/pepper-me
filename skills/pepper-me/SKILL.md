@@ -204,17 +204,23 @@ If `brief.template` points to a file, use its sections instead and keep the fron
 
 ### Save and version
 
-- If `brief.save` is true and the folder is writable, save to `brief.path`. Otherwise show the brief in chat.
+- If `brief.save` is true and the folder is writable, save to `brief.path`.
 - If a brief already exists and `versioning` is true, increment `version` (2, 3). `pepper_brief` is the format version. Never change it. Keep the old decision log and append new entries. Never overwrite earlier decisions without logging the change.
 
 ### Approve
 
-Show the brief, then ask with AskUserQuestion: "Approve and start (Recommended)", "Edit something", "Pepper me more". Set `status: approved` in the frontmatter on approval, then start the task from the brief.
+The question box can cover the chat, so the brief must also show inside it. Do these steps in order:
+
+1. Print the full brief as a chat message, even when it is saved to a file. A file write or tool output does not count.
+2. Ask with AskUserQuestion: "Approve and start (Recommended)", "Edit something", "Pepper me more". In that same call:
+   - Put a 3 to 4 line summary in the question text: goal, done looks like, and up to 2 constraints.
+   - Put the full brief in the `preview` field of "Approve and start". An agent whose question tool has no `preview` field skips this.
+
+Set `status: approved` in the frontmatter on approval, then start the task from the brief.
 
 If auto start is on, do not ask. The setting is the approval:
 
-- Write or show the brief as above, with `status: approved` in the frontmatter.
-- Show the brief in chat even when it is saved to a file.
+- Save the brief and print it as a chat message as above, with `status: approved` in the frontmatter.
 - Start the task from the brief right away.
 - If a hard conflict is still open (the user said "go" early), start anyway and list it under Conflicts in the brief.
 
